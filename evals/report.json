@@ -1,0 +1,346 @@
+{
+  "generated_at": "2026-12-22T16:09:28.547Z",
+  "commit": "aefe190ace92513ecb9585e74aeaae33fdbc2831",
+  "top_k": 3,
+  "corpus_size": {
+    "api": 145,
+    "guides": 163
+  },
+  "totals": {
+    "cases": 12,
+    "pass": 11,
+    "fail": 0,
+    "known_failure": 1,
+    "unexpected_pass": 0
+  },
+  "suites": [
+    {
+      "file": "evals/api-reference.yml",
+      "corpus": "api",
+      "description": "Hand-written API reference under /api",
+      "cases": [
+        {
+          "id": "EV-01",
+          "question": "What is the maximum page size?",
+          "covers": "api/conventions › Pagination",
+          "source": "RAG Evaluation bench",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "api/conventions",
+              "heading": "Pagination",
+              "score": 12.42
+            },
+            {
+              "doc": "api/conventions",
+              "heading": "Retrieving every page",
+              "score": 9.19
+            },
+            {
+              "doc": "api/accounts",
+              "heading": "List accounts",
+              "score": 7.57
+            }
+          ]
+        },
+        {
+          "id": "EV-02",
+          "question": "What should I do when I get a 429?",
+          "covers": null,
+          "source": "RAG Evaluation bench",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "api/errors",
+              "heading": "Retry with backoff",
+              "score": 5.52
+            },
+            {
+              "doc": "api/conventions",
+              "heading": "Rate limits",
+              "score": 4.63
+            },
+            {
+              "doc": "api/errors",
+              "heading": "Retrying safely",
+              "score": 4.14
+            }
+          ]
+        },
+        {
+          "id": "EV-03",
+          "question": "How do I stop a retry from creating a duplicate payment?",
+          "covers": null,
+          "source": "RAG Evaluation bench",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "api/conventions",
+              "heading": "Idempotency",
+              "score": 8.07
+            },
+            {
+              "doc": "api/accounts",
+              "heading": "Create account",
+              "score": 7.12
+            },
+            {
+              "doc": "api/payments",
+              "heading": "Create payment",
+              "score": 5.4
+            }
+          ]
+        },
+        {
+          "id": "EV-04",
+          "question": "How long is an idempotency key kept?",
+          "covers": "api/conventions › Idempotency",
+          "source": "RAG Evaluation bench",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "api/conventions",
+              "heading": "Idempotency",
+              "score": 7.59
+            },
+            {
+              "doc": "api/conventions",
+              "heading": "Idempotency",
+              "score": 6.93
+            },
+            {
+              "doc": "api/conventions",
+              "heading": "Idempotency",
+              "score": 6.52
+            }
+          ]
+        },
+        {
+          "id": "EV-05",
+          "question": "Can I change the currency of an account later?",
+          "covers": null,
+          "source": "RAG Evaluation bench",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "api/accounts",
+              "heading": "Update account",
+              "score": 7.53
+            },
+            {
+              "doc": "api/accounts",
+              "heading": "Create account",
+              "score": 6.6
+            },
+            {
+              "doc": "api/agreements",
+              "heading": "Get credit agreement by ID",
+              "score": 6.51
+            }
+          ]
+        },
+        {
+          "id": "EV-06",
+          "question": "What currency codes does the API accept?",
+          "covers": null,
+          "source": "RAG Evaluation bench",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "api/errors",
+              "heading": "Error codes",
+              "score": 6.52
+            },
+            {
+              "doc": "api/conventions",
+              "heading": "Data formats",
+              "score": 5.93
+            },
+            {
+              "doc": "api/errors",
+              "heading": "Error codes",
+              "score": 5.33
+            }
+          ]
+        },
+        {
+          "id": "EV-07",
+          "question": "What is the rate limit on UAT?",
+          "covers": "api/conventions › Rate limits",
+          "source": "RAG Evaluation bench",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "api/conventions",
+              "heading": "Rate limits",
+              "score": 11.34
+            },
+            {
+              "doc": "api/authentication",
+              "heading": "Base URLs",
+              "score": 7.84
+            },
+            {
+              "doc": "api/conventions",
+              "heading": "Conventions",
+              "score": 5.47
+            }
+          ]
+        },
+        {
+          "id": "EV-08",
+          "question": "Does a Transaction move money?",
+          "covers": null,
+          "source": "RAG Evaluation bench",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "api/payments",
+              "heading": "Payments",
+              "score": 7.94
+            },
+            {
+              "doc": "api/transactions",
+              "heading": "Create transaction",
+              "score": 7.23
+            },
+            {
+              "doc": "api/transactions",
+              "heading": "Transactions",
+              "score": 7.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "evals/product-guides.yml",
+      "corpus": "guides",
+      "description": "Product guides indexed by the Documentation Assistant",
+      "cases": [
+        {
+          "id": "GU-01",
+          "question": "What happens when a Security value is missing on one side?",
+          "covers": null,
+          "source": "Documentation Assistant, situation 1",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "Case-1-Algo-Recon",
+              "heading": "Step 2: Pair Similarity calculation",
+              "score": 13.13
+            },
+            {
+              "doc": "Case-1-Algo-Recon",
+              "heading": "Step 2: Pair Similarity calculation",
+              "score": 12.16
+            },
+            {
+              "doc": "Case-1-Algo-Recon",
+              "heading": "Mapping statuses (Approve Required, Ambiguous, Potential)",
+              "score": 8.82
+            }
+          ]
+        },
+        {
+          "id": "GU-02",
+          "question": "How does Cross Grouping link Transaction groups?",
+          "covers": null,
+          "source": "Documentation Assistant, situation 2",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "Case-5-Transaction-Matching",
+              "heading": "Working Principle and Logic",
+              "score": 16.78
+            },
+            {
+              "doc": "Case-5-Transaction-Matching",
+              "heading": "Cross Grouping Through 1:1 Matching",
+              "score": 15.35
+            },
+            {
+              "doc": "Case-5-Transaction-Matching",
+              "heading": "Cross Grouping Through 1:1 Matching",
+              "score": 13.5
+            }
+          ]
+        },
+        {
+          "id": "GU-03",
+          "question": "Does the Approver app work on jailbroken devices?",
+          "covers": "Case-2-Approver-App",
+          "source": "Documentation Assistant, situation 3",
+          "status": "pass",
+          "problems": [],
+          "known_failure": null,
+          "top": [
+            {
+              "doc": "Case-2-Approver-App",
+              "heading": "Installation",
+              "score": 27.48
+            },
+            {
+              "doc": "Case-2-Approver-App",
+              "heading": "Introduction",
+              "score": 13.69
+            },
+            {
+              "doc": "Case-2-Approver-App",
+              "heading": "Licensing",
+              "score": 9.42
+            }
+          ]
+        },
+        {
+          "id": "GU-04",
+          "question": "How does Algorithmic Recon decide which Security is the correct match?",
+          "covers": "Case-1-Algo-Recon › Step 2: Pair Similarity calculation",
+          "source": "Documentation Assistant, ambiguity example",
+          "status": "known-failure",
+          "problems": [
+            "no top-3 passage from Case-1-Algo-Recon › Step 2: Pair Similarity calculation"
+          ],
+          "known_failure": "The answer is in Step 2 of Case 1, which ranks fourth. Case 5 has a section with the same title, \"Step 2: Pair Similarity calculation\", and neither section names what is matched. See the Documentation Assistant page.",
+          "top": [
+            {
+              "doc": "Case-1-Algo-Recon",
+              "heading": "Introduction",
+              "score": 9.8
+            },
+            {
+              "doc": "Case-5-Transaction-Matching",
+              "heading": "Step 2: Pair Similarity calculation",
+              "score": 9.52
+            },
+            {
+              "doc": "Case-1-Algo-Recon",
+              "heading": "Step 1: Search space formation",
+              "score": 8.98
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

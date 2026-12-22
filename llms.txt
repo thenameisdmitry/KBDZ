@@ -1,17 +1,27 @@
-# Dmitrii Zhukov, Senior Technical Writer
+# Dmitrii Zhukov, Knowledge Architect and Lead Technical Writer
 
-> Senior Technical Writer and Product Documentation Lead with 10 years in fintech, asset
-> management and B2B SaaS. This site is a portfolio: product documentation samples,
-> documentation tooling, an API reference, and working artifacts about writing
-> documentation that an AI retrieval system can answer from.
+> Knowledge Architect and Lead Technical Writer with ten years of experience in
+> fintech, asset management, and B2B SaaS. This website is a portfolio. It contains
+> a permission-aware knowledge base with AI access through MCP, product
+> documentation samples, documentation tooling, an API reference, and interactive
+> examples that show how to write documentation for AI retrieval systems.
 
 Base URL: https://thenameisdmitry.github.io/KBDZ/
 Contact: storiesbydz@gmail.com
-Location: Belgrade, Serbia (CET). Open to relocation, remote, hybrid or on-site.
+Location: Belgrade, Serbia (CET). Open to relocation and to remote, hybrid, or on-site work.
 
-## Portfolio: product documentation
+## For AI Assistants
 
-- [Overview](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/portfolio-overview): what is in this portfolio and where to start.
+- Every page below has a Markdown copy: add `.md` to its URL, for example https://thenameisdmitry.github.io/KBDZ/docs/portfolio/permission-aware-kb.md (the home page is https://thenameisdmitry.github.io/KBDZ/index.md).
+- [llms-full.txt](https://thenameisdmitry.github.io/KBDZ/llms-full.txt): every published page in one Markdown file, in reading order.
+- [MCP server](https://github.com/thenameisdmitry/KBDZ/tree/main/mcp): read-only tools to list, search, and read the pages.
+
+## Start Here
+
+- [How to Read This Portfolio](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/portfolio-overview): describes how the portfolio is organized and which three pages to read first.
+
+## Portfolio: Product Documentation
+
 - [Algorithmic Reconciliation](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/Case-1-Algo-Recon): knowledge base guide explaining a fuzzy-logic matching engine to quantitative analysts and fund accountants.
 - [Approver Mobile App](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/Case-2-Approver-App): step-by-step setup and operation guide for a transaction approval app.
 - [General Ledger Manager](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/Case-3-GL-Manager): getting-started guide for GL entries and allocation rules.
@@ -19,27 +29,30 @@ Location: Belgrade, Serbia (CET). Open to relocation, remote, hybrid or on-site.
 - [Transaction Matching](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/Case-5-Transaction-Matching): guide explaining algorithmic transaction matching across heterogeneous data sources.
 - [Release Notes](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/releasenotes): release communication sample.
 
-## Portfolio: documentation engineering
+## Portfolio: Documentation Engineering
 
 - [Automation Scripts](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/code-samples): production Python tool that compiles release notes source material from TFS queries.
-- [Pipeline Simulator](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/dz-pipeline-simulator): interactive artifact documenting a Snowflake, dbt, Airflow and Metabase data platform.
+- [Data Hub: Interactive Pipeline Simulator](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/dz-pipeline-simulator): interactive artifact that documents a Snowflake, dbt, Airflow, and Metabase data platform.
 
-## Portfolio: AI and RAG
+## Portfolio: Knowledge Systems and AI
 
-- [Writing for AI Retrieval](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/ai-retrieval): rules for content that survives chunking, and the failure each one prevents.
-- [Documentation Assistant](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/docs-assistant): retrieval assistant over the five knowledge base guides, with worked cases and a documented retrieval defect found in them.
-- [Retrieval Pipeline](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/retrieval-pipeline): one question walked through seven pipeline stages, with failure ownership per stage.
-- [RAG Evaluation in CI](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/rag-evaluation): agent answers as a test suite gating documentation changes.
+- [Permission-Aware Knowledge Base](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/permission-aware-kb): current work. Architecture of a single knowledge base for a 60-module configuration backend, where each reader and the AI assistant behind an MCP server receive only the documentation that their backend role allows. The page describes the architecture decisions and includes an access simulator.
+- [Writing for AI Retrieval](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/ai-retrieval): seven rules for documentation that a retrieval system reads, each with the failure it prevents.
+- [Documentation Assistant](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/docs-assistant): retrieval assistant that answers questions from the five knowledge base guides. Includes prepared situations and a retrieval defect found in the guides.
+- [Retrieval Pipeline, Stage by Stage](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/retrieval-pipeline): one customer question that passes through seven pipeline stages, with the failures possible at each stage and the role that fixes them.
+- [RAG Evaluation in CI](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/rag-evaluation): AI assistant answers treated as a test suite that checks every documentation change.
+- [Portfolio over MCP](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/portfolio-mcp): this website published for AI assistants as Markdown and through a read-only MCP server.
 
-## API documentation
+## API Documentation
 
 - [API Reference](https://thenameisdmitry.github.io/KBDZ/api): hand-written reference for a fictional treasury API.
-- [Conventions](https://thenameisdmitry.github.io/KBDZ/api/conventions): pagination, filtering, rate limits, idempotency, versioning, data formats.
-- [Errors](https://thenameisdmitry.github.io/KBDZ/api/errors): error envelope, status code catalogue, retry guidance.
-- [OpenAPI specification](https://thenameisdmitry.github.io/KBDZ/openapi/dz-api.yaml): the machine-readable contract the reference is generated from.
+- [Conventions](https://thenameisdmitry.github.io/KBDZ/api/conventions): pagination, filtering and sorting, rate limits, idempotency, versioning, and data formats.
+- [Errors](https://thenameisdmitry.github.io/KBDZ/api/errors): error object, error code catalog, and retry guidance.
+- [OpenAPI specification](https://thenameisdmitry.github.io/KBDZ/openapi/dz-api.yaml): the machine-readable contract that the reference describes.
 
 ## About
 
-- [Competence and expertise](https://thenameisdmitry.github.io/KBDZ/expertise): skills, tools, achievements, availability.
-- [How I Work](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/How-I-Work): information architecture, docs-as-code pipeline, release workflow, quality loop.
-- [Articles](https://thenameisdmitry.github.io/KBDZ/articles): writing on documentation practice and AI-assisted workflows.
+- [Competence and Expertise](https://thenameisdmitry.github.io/KBDZ/expertise): skills, tools, achievements, and availability.
+- [How I Work](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/How-I-Work): principles, information architecture, docs-as-code pipeline, release workflow, and quality loop.
+- [Rebuilding the Documentation Team](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/team-rebuild): how the technical writing team was rebuilt after the office relocation: hiring, distribution of work, onboarding, and measurement.
+- [Blog](https://thenameisdmitry.github.io/KBDZ/blog): articles about documentation practice, leadership, and AI-assisted workflows.

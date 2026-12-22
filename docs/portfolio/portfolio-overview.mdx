@@ -1,75 +1,96 @@
 ---
 id: portfolio-overview
-title: Overview
-sidebar_label: Overview
+title: How to Read This Portfolio
+sidebar_label: How to Read This Portfolio
 sidebar_position: 1
-description: "Writing samples, documentation tooling, and AI retrieval artifacts from a Senior Technical Writer working in fintech and B2B SaaS."
+description: "Contents of this portfolio, how it is organized, and which pages to read first."
 ---
 
-# Portfolio
+# How to Read This Portfolio
 
-This Portfolio shows writing samples, documentation tooling, and working artifacts from my practice as a
-**Senior Technical Writer** and **Team Lead**.
+**This portfolio** contains documentation projects, knowledge base architecture, and tools
+for AI-assisted documentation. The material is organized into three sections. Each section
+answers a different question and can be read independently:
 
-Most of the product documentation here comes from my most recent role at **Hazeltree**, a
-fintech SaaS platform for treasury management: cash optimization, portfolio profitability
-analysis, and financial risk management. The engineering and AI sections are original work
-built for this portfolio.
+| Section | Question it answers |
+|---|---|
+| [Knowledge Systems & AI](#knowledge-systems-ai) | How to build documentation that an AI assistant answers from correctly, and how to prove it |
+| [Documentation](#documentation) | How to write for real products and real readers |
+| [How I Work](#how-i-work) | How documentation work is planned, reviewed, released, and measured |
 
-:::tip[If you have only five minutes for my Portfolio]
-Three pages give the clearest picture of how I work:
-
-1. [Transaction Matching](./Case-5-Transaction-Matching): a guide that explains an
-   algorithm to people who have to trust its output.
-2. [Documentation Assistant](./docs-assistant): ask the guides above a question and see
-   what an AI assistant can answer from them.
-3. [How I Work](./How-I-Work): the operating process behind all of it, in one page.
+:::info SOURCES
+The Permission-Aware Knowledge Base describes my current work, and the company name is not
+disclosed. The product guides and the automation scripts come from my work at
+**Hazeltree**, a fintech SaaS platform for treasury management. The Release Notes page is a
+reconstructed sample: it is based on the Hazeltree modules, and its version numbers and
+dates are given as an example. The other AI projects, the data platform documentation, and
+the API reference were created for this portfolio and are based on fictional products.
 :::
 
-## Product Documentation
+:::tip WHERE TO START
+If your time is limited, start with the following three pages:
 
-Customer-facing documentation written for an enterprise fintech platform: knowledge base
-guides, conceptual overviews, getting-started articles, and step-by-step implementation
-instructions across five product modules.
-
-Each sample opens with a short summary giving the context it was written under: intended
-audience, documentation objective, and the business and compliance constraints that shaped
-it. The section also contains a [release notes sample](./releasenotes) showing how I
-structure release communication so stakeholders can act on it.
-
-:::note[Confidentiality]
-Company-specific information and sensitive implementation details in the Hazeltree samples have been removed, blurred, anonymized, or generalized. The samples preserve the original structure, writing style, and technical depth.
+1. [Permission-Aware Knowledge Base](./permission-aware-kb): my current work. A knowledge
+   base in which every reader, including the AI assistant, receives only the documentation
+   that their role allows.
+2. [Transaction Matching](./Case-5-Transaction-Matching): a guide that explains a matching
+   algorithm to the users who rely on its results.
+3. [Documentation Assistant](./docs-assistant): an assistant that answers questions from
+   the product guides and shows which passage each answer is based on.
 :::
 
-[Browse the guides →](./)
+## Knowledge Systems & AI {#knowledge-systems-ai}
 
-## Documentation Engineering
+Documentation now has two types of readers: the user at the screen and the retrieval system
+behind an AI assistant. The retrieval system does not see a page. It sees a fragment of the
+page and builds an answer from that fragment alone. The projects in this section show how to
+write and structure knowledge so that the fragment contains everything the answer needs.
 
-Documentation work that is closer to building than to writing.
+- **[Permission-Aware Knowledge Base](./permission-aware-kb)**: my current work. A single
+  knowledge base built from scattered documents for a 60-module backend, with access rights
+  taken from the backend roles and AI access through MCP. Includes an access simulator.
+- **[Writing for AI Retrieval](./ai-retrieval)**: seven writing rules that determine whether
+  a fact survives chunking, and the failure that each rule prevents.
+- **[Documentation Assistant](./docs-assistant)**: a retrieval assistant that answers real
+  questions from the product guides, including a retrieval defect found in them.
+- **[Retrieval Pipeline](./retrieval-pipeline)**: one question traced through seven
+  pipeline stages, with the failures owned by the writer separated from the failures owned
+  by the platform.
+- **[RAG Evaluation in CI](./rag-evaluation)**: AI assistant answers treated as a test
+  suite that checks every documentation change.
+- **[Portfolio over MCP](./portfolio-mcp)**: this website made available to AI assistants.
+  Every page is published as Markdown, and a read-only MCP server searches the pages with
+  the same retriever that the evals test.
 
-- **[Automation Scripts](./code-samples)**. A production Python tool that pulls release
-  information from TFS queries into a single structured file, removing hours of manual
-  collection from every release cycle.
-- **[Pipeline Simulator](./dz-pipeline-simulator)**. An interactive artifact documenting
-  a Snowflake, dbt, Airflow and Metabase data platform, with per-node documentation,
-  schema contracts, and metric governance.
+## Documentation
 
-## AI & RAG
+This section contains documentation written for three types of readers: business users,
+data teams, and developers.
 
-Documentation now has a second reader: the retrieval system behind a support agent or an
-IDE assistant. This section is about what that changes, demonstrated rather than claimed.
+- **[Product Guides](./)**: five guides from the Hazeltree knowledge base, which I built and
+  led. Each guide opens with the context it was written in: the target readers, the
+  objective, and the business and compliance constraints.
+- **[Release Notes](./releasenotes)**: release communication structured so that each reader
+  can find the changes that affect them and act on them.
+- **[Data Platform Docs](./dz-pipeline-simulator)**: an interactive simulator that
+  documents a Snowflake, dbt, Airflow, and Metabase pipeline, including per-node
+  documentation, schema contracts, and metric governance.
+- **[API Reference](/api)**: a hand-written REST reference for a fictional treasury API,
+  and a second reference generated from its [OpenAPI specification](/api/specification).
 
-- **[Writing for AI Retrieval](./ai-retrieval)**. The rules that decide whether a fact
-  survives chunking, and the failure each one prevents.
-- **[Documentation Assistant](./docs-assistant)**. A retrieval assistant answering real
-  questions from the five guides above, including a retrieval defect it found in them.
-- **[Retrieval Pipeline](./retrieval-pipeline)**. One question walked through seven
-  stages, labelling which failures belong to the writer and which to the platform.
-- **[RAG Evaluation in CI](./rag-evaluation)**. Treating agent answers as a test suite
-  that gates every documentation change.
+:::note CONFIDENTIALITY
+Company-specific information and sensitive implementation details in the Hazeltree guides
+have been removed, blurred, anonymized, or generalized. The guides keep their original
+structure, writing style, and technical depth.
+:::
 
 ## How I Work
 
-[How I Work](./How-I-Work) describes the system behind the samples: information
-architecture, the docs-as-code pipeline, the release workflow, and the quality loop that
-turned support tickets into documentation tasks.
+- **[Operating Model](./How-I-Work)**: information architecture, the docs-as-code pipeline,
+  the release workflow, and the quality loop that turned support tickets into documentation
+  tasks.
+- **[Rebuilding the Team](./team-rebuild)**: how I rebuilt the technical writing team after
+  the office relocation: hiring, the distribution of work, onboarding, and measurement.
+- **[Automation Scripts](./code-samples)**: a production Python tool that collects release
+  information from TFS into one structured file and replaces hours of manual work in every
+  release cycle.

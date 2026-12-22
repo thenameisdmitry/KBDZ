@@ -10,8 +10,8 @@ export default function PipelineSimulatorPage() {
       title="Pipeline Simulator"
       description="Interactive companion to Data Hub: a documented Snowflake + dbt + Airflow + Metabase pipeline with per-node docs, schema contracts, and commented source."
     >
-      {/* Fonts are loaded only on this page — JetBrains Mono and Inter
-          are the simulator's own typefaces, not the site's. */}
+      {/* Fonts are loaded only on this page: JetBrains Mono and Inter are used
+          by the simulator alone. */}
       <Head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

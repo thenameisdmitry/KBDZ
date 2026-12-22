@@ -1,6 +1,6 @@
 ---
 slug: ai-and-tech-writing
-title: "AI and Technical Writing: Why Only Competent Writers Can Use AI Well"
+title: "AI and Technical Writing: Competence, Caution, and Control"
 authors: [dmitro]
 tags:
   - technical-writing
@@ -8,32 +8,32 @@ tags:
   - automation
 ---
 
-AI has become a permanent part of modern documentation workflows, and for good reason. It speeds up research, watches your wording, improves consistency, and helps teams move faster without giving up quality. Used well, AI is an extra pair of hands and an extra pair of eyes: it lets writers and managers spend less time on repetitive work and more time on real business problems.
+AI has become a permanent part of documentation workflows. It speeds up research, checks the wording, improves consistency, and helps teams work faster while keeping the quality. When AI is used correctly, it takes over repetitive work, and writers and managers can spend more time on real business problems.
 
 <!-- truncate -->
 
-I have used these tools extensively over the past few years, but I have never handed them the reins. Claude helped with sandbox code analysis, troubleshooting, and automated testing. ChatGPT helped me check unfamiliar fintech concepts and international regulations. Grammarly caught typos and polished wording. They saved time and improved throughput, but they never owned the outcome. Every result was reviewed, challenged, and adapted to what the product and its users actually needed.
+I have used AI tools in my work for several years. Claude helped me with code analysis in a sandbox, troubleshooting, and automated testing. ChatGPT helped me check unfamiliar fintech concepts and international regulations. Today, Claude is my main development tool: I work with Claude Code, skills, connectors, and MCP servers. In all cases, the tools saved time and increased throughput, and I reviewed, questioned, and adapted every result to the needs of the product and its users. The responsibility for the outcome always stayed with me.
 
-In my experience, effective AI adoption rests on three principles: **Competence**, **Caution**, and **Control**.
+In my experience, the effective use of AI is based on three principles: **Competence**, **Caution**, and **Control**.
 
 ![ai-and-writing-1](/img/blog/article-ai-and-writing/ai-and-writing-1.png)
 
 ## Competence
 
-**Competence** comes first. There is a growing misconception that AI can compensate for a lack of expertise. It cannot. Access to a powerful model does not make anyone a technical writer, an engineer, or a product manager. If anything, the opposite is true: the less experience you have, the harder it is to spot an inaccuracy, a weak assumption, or an answer that is confidently wrong. AI produces its best work when it is guided by someone who already understands the domain, the product, and the expected outcome.
+**Competence** is the first principle. There is a growing belief that AI can compensate for a lack of expertise. In practice, access to a powerful model does not make anyone a technical writer, an engineer, or a product manager. The less experience a person has, the harder it is for them to notice an inaccuracy, a weak assumption, or an answer that sounds confident and is wrong. AI produces its best results when it is guided by a person who understands the domain, the product, and the expected outcome.
 
 ## Caution
 
-**Caution** matters just as much. Every prompt carries information, and information has value. Documentation teams work with proprietary business logic, customer data, and internal processes every day. Before you share anything with a model, know exactly what you are disclosing. Hoping the data will not leak is not a data-protection strategy. Corporate knowledge belongs inside the perimeter, not in a conversation with an external system. AI should protect the business, not expose it.
+**Caution** is equally important. Every prompt carries information, and information has value. Documentation teams work with proprietary business logic, customer data, and internal processes every day. Before sharing anything with a model, a writer must know exactly what they disclose. Data protection requires clear rules about what can be shared with a model. Corporate knowledge must stay inside the company perimeter, and AI tools must be configured to protect the business.
 
 ## Control
 
-Finally, **control**. AI should be built into a workflow deliberately, not left to reshape that workflow on its own. For all its capability, a model has no judgment, no context, and no accountability. It can misread requirements, invent facts, miss edge cases, or produce something that reads convincingly and is fundamentally wrong. Responsibility for quality stays with the people running the system. Competent, cautious professionals set the rules, draw the boundaries, validate the output, and keep refining the process. That is how an organization gets the most out of AI while carrying the least risk.
+**Control** is the third principle. AI must be built into the workflow deliberately and remain under the control of the team. A model has no judgment, no context, and no accountability. It can misread requirements, invent facts, miss edge cases, or produce a text that reads convincingly and is wrong. The responsibility for quality stays with the people who run the process: they set the rules, define the boundaries, validate the output, and keep improving the process. With this approach, a company gets the most value from AI with the least risk.
 
-The teams that get the most from AI are not the ones chasing full automation. They are the ones that pair the technology with expertise and discipline. AI can sharpen the blade; it still takes a skilled hand to wield it.
+## Conclusion
+
+The best results come from teams that combine AI with expertise and discipline. In such teams, AI takes over the routine work, and professionals remain responsible for the result.
 
 ---
 
-**P.S.** Practising what I preach: the first draft of this article was written with an LLM, from my outline and my arguments. What you just read is the version that survived my editing. That distinction is the whole point. A model can produce a draft in seconds; knowing what to keep, what to challenge, and what to rewrite is where professional experience earns its value.
-
-
+**P.S.** The first draft of this article was written with an LLM, based on my outline and my arguments. The text that you have read is the result of my editing: I decided what to keep, what to question, and what to rewrite. In my opinion, this is the part of the work where professional experience matters most.

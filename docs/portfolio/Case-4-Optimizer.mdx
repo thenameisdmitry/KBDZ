@@ -2,8 +2,11 @@
 id: Case-4-Optimizer
 title: "Case 4: Optimizer Guide"
 sidebar_label: "Optimizer"
+description: "A guide to the Optimizer module: its architecture, workflow, and algorithms library, and how users write and deploy C# scripts."
 ---
 
+import CaseHeader from '@site/src/components/CaseHeader';
+import MyDecisions from '@site/src/components/MyDecisions';
 import LightboxImage from '@site/src/components/ExpandSchemas';
 import Term from '@site/src/components/Term';
 import ClickableSteps from '@site/src/components/ClickableSteps';
@@ -11,38 +14,23 @@ import Example from '@site/src/components/Example';
 
 # Case 4: Optimizer Guide
 
-<div style={{
-  border: '1px solid rgba(131,131,131,0.2)',
-  borderLeft: '3px solid #999999',
-  borderRadius: '8px',
-  padding: '24px 28px',
-  marginBottom: '40px',
-  background: 'rgba(131,131,131,0.04)',
-}}>
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 32px' }}>
+<CaseHeader items={[
+  {label: "Format", value: "Knowledge base guide combining a functional overview of the Optimizer tool with its algorithms library."},
+  {label: "Target Readers", value: "Quantitative analysts, portfolio strategists, and risk and optimization specialists."},
+  {label: "Description", value: "Technical reference and onboarding guide for a company-developed scripting environment. Introduces the Optimizer module, explains its architecture and workflow, and guides users through writing and deploying C# scripts against portfolios, positions, and agreements."},
+  {label: "Business Impact", value: "Automated analysis helps analysts streamline work at scale. Each Optimizer iteration is complemented with logs and scripts explaining suggested actions from a financial perspective, such as a better benchmark rate or a closer re-rate date."},
+]} />
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Format</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Knowledge base guide combining a functional overview of the Optimizer tool with its algorithms library.</p>
-</div>
+<MyDecisions>
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Target Readers</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Quantitative analysts, portfolio strategists, and risk and optimization specialists.</p>
-</div>
+**Starting point.** No documentation existed for the Optimizer module. I wrote this guide from scratch, on my own.
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Description</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Technical reference and onboarding guide for a company-developed scripting environment. Introduces the Optimizer module, explains its architecture and workflow, and guides users through writing and deploying C# scripts against portfolios, positions, and agreements.</p>
-</div>
+1. **Concept of Operation first.** One diagram shows how the parts of the Optimizer work together, before the guide describes any screen. Users write and deploy their own C# scripts, so they need to see the whole system first.
+2. **Screens in the order of work.** The screens follow the path of an Algo: from writing and testing it to running a Solution and posting the results.
+3. **The Algos Registry as a reference.** The library of default Algos is placed at the end, so an analyst can look up an algorithm without reading the whole guide.
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Business Impact</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Automated analysis helps analysts streamline work at scale. Each Optimizer iteration is complemented with logs and scripts explaining suggested actions from a financial perspective, such as a better benchmark rate or a closer re-rate date.</p>
-</div>
+</MyDecisions>
 
-</div>
-</div>
 
 :::note NOTE
 This is a shortened version of the guide: the Algo source code is covered by a 

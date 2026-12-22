@@ -2,8 +2,8 @@
  * A scripted walk through one question as it travels a production RAG pipeline.
  * Every stage carries what it receives, what it emits, and the way it fails.
  *
- * The `owner` field is the point of the artifact: most of these failures are
- * fixed by the writer, not by the platform team.
+ * The `owner` field shows who fixes each failure. Most of these failures are
+ * fixed by the technical writer, and the rest are shared with the platform team.
  */
 
 export const QUESTION = 'Can I change the currency of an account later?';
@@ -12,15 +12,15 @@ export const STAGES = [
   {
     id: 'query',
     label: 'Query',
-    caption: 'The customer asks',
+    caption: 'The customer asks a question',
     io: [
       ['Input', 'Free text typed into a support widget'],
       ['Output', '"Can I change the currency of an account later?"'],
     ],
     detail:
-      'Nothing is known yet about the product, the version or the customer’s plan. Anything the pipeline needs to disambiguate the question has to come from metadata or from the documentation itself.',
+      'At this stage, the pipeline knows nothing about the product, the version, or the customer’s plan. Any information required to clarify the question must come from metadata or from the documentation itself.',
     failure:
-      'The question uses the customer’s vocabulary, not yours. If your heading says "Immutable attributes" and the customer says "change the currency", the lexical stage has nothing to match.',
+      'The customer asks the question in their own words, which often differ from the terms used in the documentation. For example, if the heading says "Immutable attributes" and the customer asks how to "change the currency", the lexical search finds nothing to match.',
     owner: 'writer',
   },
   {
@@ -32,29 +32,29 @@ export const STAGES = [
       ['Output', '47 chunks, roughly 300 tokens each, split on headings'],
     ],
     detail:
-      'Chunking happens at index time, long before the question arrives. A chunk keeps its heading and its metadata; it keeps nothing of the page around it.',
+      'Chunking happens at index time, before any question arrives. Each chunk keeps its heading and metadata, but it does not keep the surrounding text of the page.',
     failure:
-      'A fact split across a chunk boundary is a fact nobody can retrieve. A value that only makes sense next to the paragraph above it loses that context permanently.',
+      'When a chunk boundary splits a fact into two parts, the pipeline cannot retrieve that fact. In the same way, a value that depends on the previous paragraph loses its context.',
     owner: 'writer',
   },
   {
     id: 'embed',
     label: 'Embed',
-    caption: 'Question becomes a vector',
+    caption: 'The question is converted to a vector',
     io: [
       ['Input', '"Can I change the currency of an account later?"'],
       ['Output', '[0.021, -0.118, 0.307, …] over 1536 dimensions'],
     ],
     detail:
-      'The question and every chunk are mapped into the same vector space, so that "change the currency" can match "currency is fixed at creation" without sharing a single word.',
+      'The question and every chunk are mapped into the same vector space. As a result, "change the currency" can match "currency is fixed at creation" even though the two phrases have no words in common.',
     failure:
-      'Embeddings blur distinctions that matter. Two near-identical pages for two product versions sit almost on top of each other in vector space, and the model has no way to prefer the right one.',
+      'Embeddings can hide important distinctions. For example, two almost identical pages for two product versions are placed very close to each other in vector space, and the model cannot determine which page is correct.',
     owner: 'shared',
   },
   {
     id: 'retrieve',
     label: 'Retrieve',
-    caption: 'Nearest chunks are pulled',
+    caption: 'The nearest chunks are retrieved',
     io: [
       ['Input', 'Query vector + 47 chunk vectors'],
       ['Output', 'Top 8 candidates by cosine similarity'],
@@ -66,15 +66,15 @@ export const STAGES = [
       {label: 'Portfolios › Base currency', score: 0.52, keep: false},
     ],
     detail:
-      'Similarity is not relevance. The creation page scores highest here because it talks about currency at length, even though the customer asked about changing one.',
+      'High similarity does not always mean high relevance. In this example, the page about creating an Account receives the highest score because it describes currency in detail, although the customer asked about changing the currency.',
     failure:
-      'If the answer lives in a chunk that never mentions the customer’s words, it does not enter this list, and no later stage can rescue it.',
+      'If the answer is in a chunk that does not contain any of the customer’s words, the chunk does not enter the candidate list, and later stages cannot recover it.',
     owner: 'writer',
   },
   {
     id: 'rerank',
     label: 'Rerank',
-    caption: 'Candidates are reordered',
+    caption: 'The candidates are reordered',
     io: [
       ['Input', '8 candidates'],
       ['Output', '3 chunks, reordered by a cross-encoder'],
@@ -85,29 +85,29 @@ export const STAGES = [
       {label: 'Accounts › Overview', score: 0.40, keep: true},
     ],
     detail:
-      'A reranker reads the question and each candidate together, so it can tell "how to set the currency" apart from "whether the currency can be changed". This is where a well-titled section wins.',
+      'A reranker reads the question and each candidate together. Therefore, it can distinguish "how to set the currency" from "whether the currency can be changed". At this stage, a section with a precise heading moves to the top of the list.',
     failure:
-      'A reranker can only reorder what retrieval handed it. It cannot add the chunk that was never written.',
+      'A reranker can only reorder the candidates that it receives from retrieval. It cannot add a chunk that does not exist in the documentation.',
     owner: 'shared',
   },
   {
     id: 'generate',
     label: 'Generate',
-    caption: 'The model writes the reply',
+    caption: 'The model generates the answer',
     io: [
       ['Input', '3 chunks + the question'],
       ['Output', 'One paragraph of prose'],
     ],
     detail:
-      'The model is instructed to answer only from the supplied chunks. Whether it can depends entirely on whether the answer is in them.',
+      'The model is instructed to answer only from the supplied chunks. Therefore, the quality of the answer depends on whether the chunks contain the answer.',
     failure:
-      'Asked a question the chunks do not cover, a model rarely refuses. It fills the gap with something that reads exactly like the rest of your documentation.',
+      'When the chunks do not cover the question, a model rarely refuses to answer and fills the gap with text that reads like the rest of the documentation.',
     owner: 'writer',
   },
   {
     id: 'cite',
     label: 'Cite',
-    caption: 'Sources are attached',
+    caption: 'The sources are attached',
     io: [
       ['Input', 'Generated answer + chunk ids'],
       ['Output', 'Answer with links back to the source sections'],
@@ -116,14 +116,14 @@ export const STAGES = [
       'No. An Account’s type and currency are fixed when it is created. Sending either field to PATCH /accounts/{id} returns 422 validation_failed.',
     citation: 'Accounts › Which Account fields can be changed after creation',
     detail:
-      'Citations are the only part of the answer a customer can verify, and the only part a writer can audit. They are also how an agent error becomes a documentation ticket.',
+      'Citations are the only part of the answer that the customer can verify and that the writer can audit. In addition, citations allow the team to turn an agent error into a documentation ticket.',
     failure:
-      'A citation that points at a section which does not actually contain the claim is worse than no citation: it transfers your documentation’s authority to a sentence the model made up.',
+      'A citation to a section that does not contain the claim is more harmful than no citation, because it gives a statement invented by the model the authority of the documentation.',
     owner: 'writer',
   },
 ];
 
 export const OWNER_LABEL = {
-  writer: 'Fixed by the writer',
+  writer: 'Fixed by the technical writer',
   shared: 'Shared with the platform team',
 };

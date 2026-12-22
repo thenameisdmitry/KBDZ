@@ -11,6 +11,8 @@ export const H2 = {
   margin: '40px 0 12px',
   fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
   letterSpacing: '-0.01em',
+  // Headings carry ids for deep links; keep them clear of the sticky navbar.
+  scrollMarginTop: 'calc(var(--ifm-navbar-height, 60px) + 20px)',
 };
 
 export const H3 = {
@@ -19,6 +21,7 @@ export const H3 = {
   color: '#f0f0f0',
   margin: '28px 0 4px',
   fontFamily: "'IBM Plex Sans', system-ui, sans-serif",
+  scrollMarginTop: 'calc(var(--ifm-navbar-height, 60px) + 20px)',
 };
 
 export const PROSE = {

@@ -335,8 +335,9 @@ export default function AccountsPage() {
             ]}
           />
           <p style={{ ...PROSE, fontSize: '14px' }}>
-            <code style={INLINE_CODE}>type</code> and <code style={INLINE_CODE}>currency</code> are
-            fixed at creation. Sending either returns{' '}
+            The <code style={INLINE_CODE}>type</code> and{' '}
+            <code style={INLINE_CODE}>currency</code> of an Account are set once, at creation. You
+            cannot change either later: sending them returns{' '}
             <code style={INLINE_CODE}>422 validation_failed</code>.
           </p>
           <CodeTabs curl={UPDATE_CURL} python={UPDATE_PYTHON} javascript={UPDATE_JS} />

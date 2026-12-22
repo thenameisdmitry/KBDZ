@@ -1,6 +1,7 @@
 ---
 id: stub
 title: "Idle stub for references"
+unlisted: true
 ---
 
 # Hello. Zdravo. Привіт. Hallo. Привет.

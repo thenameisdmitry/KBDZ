@@ -13,34 +13,34 @@ const POSTS = [
     slug: 'three-pillars-of-doc',
     href: '/articles/three-pillars-of-doc',
     image: '/img/blog/three-pillars-of-doc.png',
-    title: 'Integrity, Actionability, and Beauty: The Three Pillars of Great Documentation',
+    title: 'Integrity, Actionability, and Beauty: Three Principles of Good Documentation',
     excerpt:
-      'After a decade of building documentation frameworks and leading writers in fintech, I keep returning to the same three principles. They are what separates documentation people trust from documentation people tolerate.',
+      'Customers often judge the maturity of a product by the quality of its documentation. This article describes the three principles that good documentation is based on: integrity, actionability, and beauty.',
     tags: ['Technical Writing', 'Product Thinking'],
     date: 'June 5, 2026',
-    readTime: '6 min read',
+    readTime: '4 min read',
   },
   {
     slug: 'ai-and-tech-writing',
     href: '/articles/ai-and-tech-writing',
     image: '/img/blog/ai-and-tech-writing.png',
-    title: 'AI and Technical Writing: Why only competent writers can use AI effectively',
+    title: 'AI and Technical Writing: Competence, Caution, and Control',
     excerpt:
-      'Few technologies have changed the industry as fast as AI, and technical writers were among the first expected to adapt, experiment, and rebuild established workflows. This article looks at where AI adds real value to technical writing, and where human expertise is still the deciding factor.',
+      'AI tools speed up documentation work, and they also bring new risks. This article describes the three principles that I follow when I build AI into a documentation workflow: competence, caution, and control.',
     tags: ['AI', 'Automation', 'Technical Writing'],
     date: 'June 4, 2026',
-    readTime: '4 min read',
+    readTime: '3 min read',
   },
   {
     slug: 'how-to-lead-tech-writers',
     href: '/articles/how-to-lead-tech-writers',
     image: '/img/blog/how-to-lead-tech-writers.png',
-    title: 'Being an Effective Team Lead: Becoming a Force Multiplier',
+    title: 'Leading a Technical Writing Team: Process, Trust, and Quality',
     excerpt:
-      'When I was promoted to Team Lead, I faced the question every first-time manager faces: how do you balance management with your own workload and still build a team that ships accurate documentation on time? This is the story of how I became a force multiplier instead of a bottleneck.',
+      'When I was promoted to Team Lead, I had to combine management with my own writing work. This article describes how I built a documentation process based on trust and reviews, and how I rebuilt the team after the company relocated to the United Kingdom.',
     tags: ['Leadership', 'Knowledge Management'],
     date: 'June 3, 2026',
-    readTime: '3 min read',
+    readTime: '2 min read',
   },
 ];
 

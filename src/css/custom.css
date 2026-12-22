@@ -9,27 +9,39 @@
 /* You can override the default Infima variables here. */
 
 /**
- * BASE TOKENS
- * The site ships dark only (colorMode.disableSwitch), so these values are the
- * fallback and html[data-theme='dark'] below is what actually renders.
+ * LIGHT THEME
+ * Dark is the default (colorMode.defaultMode). Light is the alternative a reader
+ * can switch to. The neon accent is deeper here so it keeps its contrast on a
+ * light background, and nothing glows: glow only reads on dark.
  */
 
 :root {
-  --ifm-background-color: #eeeeee;
-  --ifm-font-color-base: #000000;
-  --ifm-color-primary: #000000;
+  --dz-neon: #9333ea;
+  --dz-neon-strong: #7e22ce;
+  --dz-neon-deep: #6b21a8;
+  --dz-neon-soft: #7e22ce;
+  --dz-neon-glow: 0 0 0 3px rgba(147, 51, 234, 0.15);
+  --dz-text-glow: none;
+  --dz-text-soft: #3f3f46;
+  --dz-link: #6b21a8;
+  --dz-border-strong: rgba(24, 24, 27, 0.55);
+  --dz-primary-button-text: #3b0764;
 
-  --ifm-navbar-background-color: #eeeeee;
-  --ifm-footer-background-color: #eeeeee;
+  --ifm-background-color: #f4f4f5;
+  --ifm-font-color-base: #18181b;
+  --ifm-color-primary: #18181b;
 
-  --ifm-heading-color: #000000;
+  --ifm-navbar-background-color: #f4f4f5;
+  --ifm-footer-background-color: #f4f4f5;
 
-  --site-button-bg: #000000;
-  --site-button-text: #eeeeee;
+  --ifm-heading-color: #18181b;
 
-  --site-navbar-link: #000000;
+  --site-button-bg: #18181b;
+  --site-button-text: #f4f4f5;
 
-  --site-muted-text: #666666;
+  --site-navbar-link: #18181b;
+
+  --site-muted-text: #52525b;
 }
 
 /**
@@ -37,6 +49,19 @@
  */
 
 html[data-theme='dark'] {
+  /* One neon accent family for the whole site. Glow is for interaction only:
+     hover, focus, the active item. Body text never glows. */
+  --dz-neon: #cc44ff;
+  --dz-neon-strong: #a648ea;
+  --dz-neon-deep: #6a0aaf;
+  --dz-neon-soft: #c4b5fd;
+  --dz-neon-glow: 0 0 10px rgba(204, 68, 255, 0.45), 0 0 24px rgba(153, 0, 204, 0.25);
+  --dz-text-glow: 0 0 8px #cc44ff;
+  --dz-text-soft: #c9ccd4;
+  --dz-link: #b0b0b0;
+  --dz-border-strong: rgba(255, 255, 255, 0.6);
+  --dz-primary-button-text: #ffffff;
+
   --ifm-background-color: #111111;
   --ifm-font-color-base: #ffffff;
   --ifm-color-primary: #ffffff;
@@ -74,7 +99,7 @@ body {
 
 .footer {
   border-top: 1px solid #838383;
-  background-color: #111111;
+  background-color: var(--ifm-footer-background-color);
   padding: 0.75rem 0;
   font-size: 0.85rem;
 }
@@ -86,6 +111,12 @@ body {
 html[data-theme='dark'] .hero {
   background-color: #373737;
   color: #eeeeee;
+}
+
+/* A 1px line separates the navbar from the page below it. */
+.navbar {
+  border-bottom: 1px solid rgba(131, 131, 131, 0.35);
+  box-shadow: none;
 }
 
 /* NAVBAR LINKS */
@@ -122,7 +153,7 @@ html[data-theme='dark'] .hero {
   margin-left: 12px;
 }
 
-.navbar__title:hover {
+html[data-theme='dark'] .navbar__title:hover {
   color: #eeeeee !important;
   text-shadow:
     0 0 4px #eeeeee,
@@ -132,7 +163,7 @@ html[data-theme='dark'] .hero {
   transition: all 0.2s ease;
 }
 
-.navbar__link:hover {
+html[data-theme='dark'] .navbar__link:hover {
   color: #eeeeee !important;
   text-shadow:
     0 0 4px #eeeeee,
@@ -140,6 +171,12 @@ html[data-theme='dark'] .hero {
     0 0 20px #cc44ff,
     0 0 40px #9900cc;
   transition: all 0.2s ease;
+}
+
+html[data-theme='light'] .navbar__link:hover,
+html[data-theme='light'] .navbar__title:hover {
+  color: var(--dz-neon-deep) !important;
+  transition: color 0.2s ease;
 }
 
 /**
@@ -168,7 +205,7 @@ a {
 /* DOC LINKS FOR MD, MDX */
 
 .theme-doc-markdown a {
-  color: #b0b0b0;
+  color: var(--dz-link);
   font-weight: 500;
 }
 
@@ -212,8 +249,8 @@ a {
 
   padding: 20px 24px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(131, 131, 131, 0.3);
+  background: rgba(131, 131, 131, 0.05);
   text-decoration: none;
   color: inherit;
 
@@ -223,7 +260,7 @@ a {
 
 .guideCard:hover {
   transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.45);
+  border-color: var(--dz-neon-strong);
   text-decoration: none;
 }
 
@@ -359,4 +396,59 @@ html {
   .navbar__search-input {
     width: 100%;
   }
+}
+
+/* ==========================================
+   SIDEBAR SECTION HEADINGS
+   Labels that group the portfolio sidebar. Not links: they name a section,
+   the items below them are the destinations.
+========================================== */
+
+.menu__list-item.sidebar-section {
+  margin: 1.6rem 0 0.3rem;
+  padding-bottom: 0.4rem !important;
+  border-bottom: 1px solid rgba(131, 131, 131, 0.2);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--site-muted-text);
+  cursor: default;
+}
+
+.menu__list > .menu__list-item.sidebar-section:first-child {
+  margin-top: 0.25rem;
+}
+
+/* The current section stays lit in the navbar, so the reader knows where they are. */
+.navbar__link--active {
+  color: var(--site-navbar-link) !important;
+}
+
+/* ==========================================
+   LIGHT THEME OVERRIDES
+   Rules above were written for dark. These adjust the few that would lose
+   contrast on a light background. The interactive tools (assistant, eval
+   bench, simulators, API reference) stay dark panels in both themes, the way
+   a code block does.
+========================================== */
+
+html[data-theme='light'] .simulator-cta {
+  color: var(--dz-neon-deep);
+}
+
+html[data-theme='light'] .simulator-cta:hover {
+  color: var(--dz-neon-deep);
+  text-shadow: none;
+  box-shadow: var(--dz-neon-glow);
+}
+
+html[data-theme='light'] .navbar__search-input {
+  background-color: #ffffff;
+  border-color: #d4d4d8;
+}
+
+html[data-theme='light'] .navbar__search-input:focus {
+  border-color: var(--dz-neon);
+  background-color: #ffffff;
 }

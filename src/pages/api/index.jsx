@@ -89,7 +89,7 @@ export default function ApiIntroduction() {
 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 300px)', gap: '14px', marginBottom: '40px' }}>
   <CardItem icon="🔐" title="Authentication" desc="OAuth 2.0 Bearer tokens for the production and UAT environments." href="/api/authentication" />
   <CardItem icon="📐" title="Conventions" desc="Pagination, filtering, rate limits, idempotency, versioning, and data formats." href="/api/conventions" />
-  <CardItem icon="⚠️" title="Errors" desc="Error envelope, the full status code catalogue, and safe retry patterns." href="/api/errors" />
+  <CardItem icon="⚠️" title="Errors" desc="Error envelope, the full status code catalog, and safe retry patterns." href="/api/errors" />
   <CardItem icon="📄" title="OpenAPI Specification" desc="The machine-readable contract, and the reference generated from it." href="/api/specification" />
 </div>
 

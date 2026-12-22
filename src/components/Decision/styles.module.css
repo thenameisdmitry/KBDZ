@@ -1,0 +1,52 @@
+.card {
+  border: 1px solid rgba(131, 131, 131, 0.25);
+  border-left: 3px solid #a648ea;
+  border-radius: 8px;
+  background: rgba(166, 72, 234, 0.05);
+  padding: 14px 20px 12px;
+  margin: 8px 0 28px;
+}
+
+.head { display: flex; gap: 8px; margin-bottom: 6px; }
+
+.status {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.accepted { color: #86efac; background: #052e16; border: 1px solid #14532d; }
+.open { color: #fcd34d; background: #2a1f00; border: 1px solid #78350f; }
+.superseded { color: #9ca3af; background: #1f2937; border: 1px solid #374151; }
+
+.decision {
+  margin: 0 0 10px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  font-weight: 500;
+}
+
+.why {
+  border-top: 1px solid rgba(131, 131, 131, 0.2);
+  padding-top: 8px;
+}
+
+.summary {
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dz-neon-soft);
+  list-style-position: inside;
+}
+
+.summary:hover {
+  color: var(--ifm-font-color-base);
+  text-shadow: var(--dz-text-glow);
+}
+
+.body { padding-top: 10px; }
+.body > :last-child { margin-bottom: 0; }

@@ -7,7 +7,7 @@ import ResponseBlock from '@site/src/components/ApiDocs/ResponseBlock';
 import styles from '@site/src/components/ApiDocs/ApiLayout.module.css';
 import { H2, H3, PROSE, INLINE_CODE, CAPTION } from '@site/src/components/ApiDocs/textStyles';
 
-// ─── Error catalogue ──────────────────────────────────────────────────────────
+// ─── Error catalog ──────────────────────────────────────────────────────────
 const ERRORS = [
   {
     status: 400,
@@ -30,8 +30,8 @@ const ERRORS = [
   {
     status: 404,
     code: 'not_found',
-    meaning: 'No resource exists with the supplied identifier, or it is outside your environment.',
-    fix: 'Check the identifier and confirm you are calling the environment the resource belongs to.',
+    meaning: 'No resource exists with the supplied identifier, or the resource belongs to another environment.',
+    fix: 'Check the identifier and confirm that the request is sent to the environment that the resource belongs to.',
   },
   {
     status: 409,
@@ -48,14 +48,14 @@ const ERRORS = [
   {
     status: 429,
     code: 'rate_limit_exceeded',
-    meaning: 'You have sent more requests than your plan allows in the current window.',
+    meaning: 'The client has sent more requests than its plan allows in the current window.',
     fix: 'Back off and retry after the number of seconds given in the Retry-After header.',
   },
   {
     status: 500,
     code: 'internal_error',
-    meaning: 'An unexpected error occurred on our side. The request was not processed.',
-    fix: 'Retry with exponential backoff. If it persists, contact support with the request_id.',
+    meaning: 'An unexpected error occurred on the server side. The request was not processed.',
+    fix: 'Retry with exponential backoff. If the error persists, contact support and include the request_id.',
   },
   {
     status: 503,
@@ -99,7 +99,7 @@ const RETRY_PYTHON = `import time
 import requests
 
 def call_with_retry(session, method, url, max_attempts=5, **kwargs):
-    """Retry on 429 and 5xx, honouring Retry-After. Never retry 4xx otherwise."""
+    """Retry on 429 and 5xx, honoring Retry-After. Do not retry other 4xx errors."""
     for attempt in range(max_attempts):
         response = session.request(method, url, **kwargs)
 
@@ -142,38 +142,40 @@ export default function ErrorsPage() {
   return (
     <Layout
       title="Errors | DZ API"
-      description="Error response format, the full error code catalogue, and retry guidance for the DZ Enterprise API."
+      description="Error response format, the full error code catalog, and retry guidance for the DZ Enterprise API."
     >
       <ApiLayout>
         <div className={styles.pageHeader}>
           <div className={styles.pageHeaderMeta}>Getting Started</div>
           <h1 className={styles.pageTitle}>Errors</h1>
           <p className={styles.pageSubtitle}>
-            Every failed request returns a standard HTTP status code and a JSON body with the
-            same shape. Handle errors by switching on the{' '}
-            <code style={INLINE_CODE}>error</code> field, which is stable across releases, rather
-            than on the message text, which is not.
+            This page describes the error response format, the error codes that apply to every
+            endpoint, and the recommended retry pattern. Every failed request returns a standard
+            HTTP status code and a JSON body with the same structure. Client applications must
+            handle errors based on the <code style={INLINE_CODE}>error</code> field, which is
+            stable across releases, and not on the message text, which can change.
           </p>
           <div className={styles.pageAccent} />
         </div>
 
         {/* ── Error object ── */}
-        <h2 style={H2}>The error object</h2>
+        <h2 id="error-object" style={H2}>The error object</h2>
         <p style={PROSE}>
-          All errors share one envelope. A <code style={INLINE_CODE}>422</code> adds a{' '}
-          <code style={INLINE_CODE}>details</code> array naming each field that failed validation;
-          every other error omits it.
+          All errors use the same object, described below. A{' '}
+          <code style={INLINE_CODE}>422</code> response also contains a{' '}
+          <code style={INLINE_CODE}>details</code> array that lists every field that failed
+          validation. Other errors do not contain this array.
         </p>
 
         <FieldTable caption="Error object" fields={ERROR_FIELDS} />
 
         <ResponseBlock status={422} json={VALIDATION_BODY} label="422 Unprocessable Entity" />
 
-        {/* ── Catalogue ── */}
-        <h2 style={H2}>Error codes</h2>
+        {/* ── Catalog ── */}
+        <h2 id="error-codes" style={H2}>Error codes</h2>
         <p style={PROSE}>
-          The codes below apply to every endpoint. Endpoint pages list only the errors specific
-          to that resource.
+          The codes listed below apply to every endpoint. Each endpoint page lists only the errors
+          that are specific to its resource.
         </p>
 
         <div style={{ overflowX: 'auto', margin: '14px 0 28px' }}>
@@ -250,16 +252,17 @@ export default function ErrorsPage() {
         </div>
 
         {/* ── Retries ── */}
-        <h2 style={H2}>Retrying safely</h2>
+        <h2 id="retrying-safely" style={H2}>Retrying safely</h2>
         <p style={PROSE}>
-          Retry <code style={INLINE_CODE}>429</code> and <code style={INLINE_CODE}>5xx</code> only.
-          The remaining 4xx errors describe a problem with the request itself and will fail again
-          on every attempt. When a response carries a{' '}
-          <code style={INLINE_CODE}>Retry-After</code> header, wait at least that many seconds;
-          otherwise back off exponentially.
+          Only <code style={INLINE_CODE}>429</code> and <code style={INLINE_CODE}>5xx</code>{' '}
+          errors can be retried. Other 4xx errors indicate a problem with the request itself, and
+          therefore the same request fails on every attempt. When a response contains a{' '}
+          <code style={INLINE_CODE}>Retry-After</code> header, the client must wait at least the
+          specified number of seconds before the next attempt. Otherwise, the client increases
+          the interval after each attempt (exponential backoff). See the example below:
         </p>
 
-        <h3 style={H3}>Retry with backoff</h3>
+        <h3 id="retry-with-backoff" style={H3}>Retry with backoff</h3>
         <CodeTabs
           curl={RETRY_CURL}
           python={RETRY_PYTHON}
@@ -267,11 +270,12 @@ export default function ErrorsPage() {
           label="Retry handling"
         />
 
-        <h2 style={H2}>Reporting a problem</h2>
+        <h2 id="reporting-a-problem" style={H2}>Reporting a problem</h2>
         <p style={PROSE}>
-          Every response, successful or not, carries a{' '}
-          <code style={INLINE_CODE}>request_id</code>. Include it when you contact support: it
-          resolves to the exact call in our logs and turns a diagnostic conversation into a lookup.
+          Every response, successful or not, contains a{' '}
+          <code style={INLINE_CODE}>request_id</code>. Include this identifier when you contact
+          support. Based on it, the support team finds the exact call in the logs and can
+          investigate the problem without additional questions.
         </p>
       </ApiLayout>
     </Layout>

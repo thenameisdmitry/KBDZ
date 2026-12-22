@@ -1,0 +1,70 @@
+# Questions the API reference has to answer.
+#
+# Each case lists the facts that a correct answer must contain. The suite
+# searches the published reference and fails if these facts are not in the top
+# passages. As a result, an edit that removes or hides one of the facts is
+# detected in the pull request, before the change reaches customers.
+#
+# Fields
+#   question          asked the way a developer would ask it
+#   expects
+#     must_contain    facts the retrieved passages must include
+#     must_not_contain  wording that would mislead if it came back
+#   covers            the page and section that should answer it
+#   source            where the question came from
+
+corpus: api
+description: Hand-written API reference under /api
+
+cases:
+  - id: EV-01
+    question: What is the maximum page size?
+    expects:
+      must_contain: ["100"]
+    covers: api/conventions › Pagination
+    source: RAG Evaluation bench
+
+  - id: EV-02
+    question: What should I do when I get a 429?
+    expects:
+      must_contain: ["Retry-After"]
+      must_not_contain: ["unlimited", "no limit"]
+    source: RAG Evaluation bench
+
+  - id: EV-03
+    question: How do I stop a retry from creating a duplicate payment?
+    expects:
+      must_contain: ["Idempotency-Key"]
+    source: RAG Evaluation bench
+
+  - id: EV-04
+    question: How long is an idempotency key kept?
+    expects:
+      must_contain: ["24 hours"]
+    covers: api/conventions › Idempotency
+    source: RAG Evaluation bench
+
+  - id: EV-05
+    question: Can I change the currency of an account later?
+    expects:
+      must_contain: ["422"]
+    source: RAG Evaluation bench
+
+  - id: EV-06
+    question: What currency codes does the API accept?
+    expects:
+      must_contain: ["ISO 4217"]
+    source: RAG Evaluation bench
+
+  - id: EV-07
+    question: What is the rate limit on UAT?
+    expects:
+      must_contain: ["120"]
+    covers: api/conventions › Rate limits
+    source: RAG Evaluation bench
+
+  - id: EV-08
+    question: Does a Transaction move money?
+    expects:
+      must_contain: ["Payment"]
+    source: RAG Evaluation bench

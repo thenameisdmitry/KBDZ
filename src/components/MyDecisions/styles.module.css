@@ -1,0 +1,33 @@
+/* Sits right under the case header: its negative top margin collapses with the
+   header's 40px bottom margin into a 24px gap. */
+.box {
+  border: 1px solid rgba(131, 131, 131, 0.2);
+  border-radius: 8px;
+  padding: 16px 28px 18px;
+  margin: -16px 0 40px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.title {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #999999;
+  margin: 0 0 8px;
+}
+
+.title strong { font-weight: 700; }
+
+.body p { margin: 0 0 10px; }
+
+.body ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.body li + li { margin-top: 6px; }
+
+@media (max-width: 720px) {
+  .box { padding: 14px 18px 16px; }
+}

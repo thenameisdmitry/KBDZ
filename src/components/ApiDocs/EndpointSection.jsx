@@ -34,6 +34,7 @@ export default function EndpointSection({ id, method, path, title, description, 
 
       {/* Pill + path row */}
       <div
+        data-md-code={`${method} ${path}`}
         style={{
           display: 'flex',
           alignItems: 'center',

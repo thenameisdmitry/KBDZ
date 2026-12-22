@@ -1,0 +1,39 @@
+# Questions the five product guides have to answer.
+#
+# This is the same corpus that the Documentation Assistant searches. GU-04 is a
+# known failure that is kept in the suite intentionally: it is the retrieval
+# defect described on the Documentation Assistant page, and it remains here
+# until the headings are fixed. A known failure does not block a merge. If the
+# case starts to pass, the run reports it, and the marker is removed.
+
+corpus: guides
+description: Product guides indexed by the Documentation Assistant
+
+cases:
+  - id: GU-01
+    question: What happens when a Security value is missing on one side?
+    expects:
+      must_contain: ["Missing Values Strategy"]
+    source: Documentation Assistant, situation 1
+
+  - id: GU-02
+    question: How does Cross Grouping link Transaction groups?
+    expects:
+      must_contain: ["Reference Number"]
+    source: Documentation Assistant, situation 2
+
+  - id: GU-03
+    question: Does the Approver app work on jailbroken devices?
+    expects:
+      must_contain: ["jailbroken"]
+    covers: Case-2-Approver-App
+    source: Documentation Assistant, situation 3
+
+  - id: GU-04
+    question: How does Algorithmic Recon decide which Security is the correct match?
+    covers: "Case-1-Algo-Recon › Step 2: Pair Similarity calculation"
+    known_failure: >-
+      The answer is in Step 2 of Case 1, which ranks fourth. Case 5 has a section with
+      the same title, "Step 2: Pair Similarity calculation", and neither section names
+      what is matched. See the Documentation Assistant page.
+    source: Documentation Assistant, ambiguity example

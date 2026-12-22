@@ -253,7 +253,7 @@ export default function AgreementsPage() {
           <p className={styles.pageSubtitle} style={{ marginBottom: '10px' }}>
             Create and manage Credit Agreements linked to your Accounts. Each Agreement
             captures the legal and financial terms of a credit facility established between
-            your organisation and a counterparty.
+            your organization and a counterparty.
           </p>
           <p className={styles.pageSubtitle} style={{ marginBottom: '10px' }}>
             Credit Agreements are scoped to an <Link to="/api/accounts" style={{ color: '#a78bfa' }}>Account</Link> and

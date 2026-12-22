@@ -129,7 +129,7 @@ export function composeAnswer(question, results, queryTerms) {
     passage += ` ${sentences[i]}`;
   }
 
-  // Three states, not two. A chunk that matches half the question often yields a
+  // The verdict has three states. A chunk that matches half the question often yields a
   // fluent answer to a question it does not actually address, which is the most
   // common way a RAG answer goes wrong in production.
   let verdict = 'none';

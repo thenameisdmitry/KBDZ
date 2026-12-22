@@ -2,69 +2,117 @@
 id: ai-retrieval
 title: "Writing for AI Retrieval"
 sidebar_label: "Writing for AI Retrieval"
-description: "What changes in technical writing when a retrieval system reads the documentation: seven rules, each with the failure it prevents."
+description: "How technical writing changes when a retrieval system reads the documentation: seven rules, each with the failure it prevents."
 ---
+
+import Term from '@site/src/components/Term';
+import Example from '@site/src/components/Example';
 
 # Writing for AI Retrieval
 
-Documentation now has a second reader. A support agent or an IDE assistant answers a
-customer by retrieving a few fragments of a page and composing a reply from them.
+## Introduction
 
-That reader never sees the page. It sees a chunk.
+**AI retrieval** is the process in which an AI assistant (for example, a support agent or an
+IDE assistant) finds several fragments of the documentation and composes an answer from
+them. As a result, documentation now has a second reader. This reader does not see the page
+as a whole: it sees only a chunk that the retrieval system has cut out of the page.
 
-## What the agent sees
+<Term name="Chunk">
+A fragment of a document that the retrieval system stores and returns as a single unit. A
+chunk usually contains one section or a part of a section, without the rest of the page.
+</Term>
 
-| A human reader has | The retrieved chunk has |
+This page describes what a chunk loses compared with the full page, and seven writing rules
+that help a fact survive chunking.
+
+## What the Retrieval System Sees
+
+A human reader understands a lot from the position of the text on the page. A retrieved
+chunk does not keep this context. The table below compares the two readers:
+
+| A human reader has | A retrieved chunk has |
 |---|---|
-| Page title and URL | Nothing, unless the chunk repeats them |
-| Breadcrumbs and sidebar | Nothing |
+| The page title and URL | Nothing, unless the chunk repeats them |
+| Breadcrumbs and the sidebar | Nothing |
 | The sections above and below | Nothing |
-| A red warning box | Plain text, same weight as any paragraph |
+| A red warning box | Plain text with the same weight as any other paragraph |
 
-Whatever a person infers from position, a model loses or invents. The craft is making the
-implicit explicit.
+Therefore, everything that a reader infers from the position of the text is either lost by
+the model or invented by it. The main task of writing for retrieval is to state explicitly
+what the page layout used to imply.
 
-## Seven rules
+## Seven Rules
 
-**1. Make every section stand alone.** A cross-reference is an instruction to go
-somewhere, and the agent cannot go anywhere.
+### Rule 1: Make every section self-contained
+
+A cross-reference instructs the reader to go to another place, and the AI assistant cannot
+follow it. For this reason, each section must contain all the values it refers to. The
+example below shows the difference:
 
 | Avoid | Prefer |
 |---|---|
 | "Set up the Counterparty side the same way as the House side." | "Set the Counterparty matching window to 3 days. The House side uses 1 day." |
 
-**2. Name the subject in the text, not only in the URL.** Two guides describing the same
-engine for different objects will be confused with each other. This portfolio contains a
-live example: see the defect in the [Documentation Assistant](./docs-assistant).
+### Rule 2: Name the subject in the text
 
-**3. Turn facts into tables.** Prose hides values. A table row survives chunking intact;
-a figure buried in a paragraph often does not.
+When two guides describe the same engine for different objects, the retrieval system
+confuses them if the object is named only in the URL or the page title. Each section must
+name its subject in its own text. This portfolio contains a real example of this defect: see
+[Documentation Assistant](./docs-assistant).
 
-**4. State consequences in words.** To a retriever, a caution box is a paragraph with an
-unusual CSS class. Write what happens:
+### Rule 3: Present facts in tables
 
-> Do not change an Allocation Rule while a GL batch is posting. Entries already queued
-> keep the old rule, and the batch will not reconcile.
+Values written in prose are easy to lose. A table row survives chunking intact, while a
+figure in the middle of a long paragraph often does not.
 
-**5. Write headings as the questions people ask.** A heading is the highest-signal line in
-a chunk. "Voucher stuck in Approve Required" retrieves. "Troubleshooting" does not.
+### Rule 4: State consequences in words
 
-**6. Keep one fact in one place.** Duplicated values become two chunks that disagree the
-moment one is updated, and the retriever cannot tell which is current.
+For a retrieval system, a warning box is a regular paragraph with an unusual CSS class. The
+text must therefore state what happens if the reader ignores the warning, as shown in the
+example below.
 
-**7. Give the pipeline metadata to filter on.** Product, version and audience in front
-matter let a retriever narrow candidates before scoring, which removes a whole class of
-wrong-product answers.
+<Example title="Warning with a stated consequence">
 
-## What I do not do
+Do not change an Allocation Rule while a GL batch is posting. Entries already in the queue
+keep the old rule, and the batch will not reconcile.
 
-- **Write for the bot.** No FAQ pages stuffed with phrasings, no keyword repetition.
-- **Shorten below usefulness.** Chunk-friendly is not terse. Each chunk carries its own context.
-- **Treat the agent as the customer.** The goal is a correct answer; the agent is a channel.
+</Example>
 
-## Where this goes next
+### Rule 5: Write headings as user questions
 
-The rules are testable. [Documentation Assistant](./docs-assistant) shows them applied to
-the guides in this portfolio, [Retrieval Pipeline](./retrieval-pipeline) shows where they
-fail, and [RAG Evaluation](./rag-evaluation) shows how to catch a regression before a
-customer does.
+The heading is the line with the strongest signal in a chunk. A heading such as "Voucher
+stuck in Approve Required" is retrieved for the matching question, while a heading such as
+"Troubleshooting" is not.
+
+### Rule 6: Keep each fact in one place
+
+A value duplicated on two pages becomes two chunks. Once one of them is updated, the chunks
+disagree, and the retrieval system cannot determine which one is current.
+
+### Rule 7: Add metadata for filtering
+
+Product, version, and audience fields in the front matter allow the retrieval system to
+narrow the candidates before scoring. This filter removes a whole class of answers about the
+wrong product.
+
+---
+
+:::note WHAT WRITING FOR RETRIEVAL DOES NOT MEAN
+The rules above do not change the purpose of the documentation:
+
+- **No writing for the bot**: no FAQ pages filled with question variants, and no keyword
+repetition.
+- **No shortening below usefulness**: a self-contained chunk is not the same as a short
+chunk. Each chunk keeps the context it needs.
+- **The AI assistant is a delivery channel**: the goal is a correct answer for the
+user.
+:::
+
+---
+
+## Related Pages
+
+The rules can be tested. [Documentation Assistant](./docs-assistant) applies them to the
+guides in this portfolio, [Retrieval Pipeline](./retrieval-pipeline) shows the stages where
+they fail, and [RAG Evaluation in CI](./rag-evaluation) shows how to detect a regression
+before it reaches a customer.

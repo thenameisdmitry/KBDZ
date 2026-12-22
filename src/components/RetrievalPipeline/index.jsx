@@ -4,6 +4,9 @@ import styles from './styles.module.css';
 
 const STEP_MS = 1100;
 
+// What the Markdown copy of the page says in place of the walkthrough.
+const NOTE = 'Pipeline Walkthrough: one question passes through seven retrieval stages. Each stage shows its input, its output, a typical failure, and the role that fixes the failure.';
+
 export default function RetrievalPipeline() {
   const [active, setActive] = useState(0);
   const [running, setRunning] = useState(false);
@@ -37,7 +40,7 @@ export default function RetrievalPipeline() {
   const stage = STAGES[active];
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-md-note={NOTE}>
       <div className={styles.head}>
         <div>
           <span className={styles.headLabel}>Question</span>

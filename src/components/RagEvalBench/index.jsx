@@ -2,6 +2,9 @@ import React, {useState} from 'react';
 import {CASES, REVISIONS, STATUS} from './cases';
 import styles from './styles.module.css';
 
+// What the Markdown copy of the page says in place of the bench.
+const NOTE = 'Evaluation Bench: switch between two documentation revisions to see which eval cases pass, return a weak answer, or fail on each revision.';
+
 export default function RagEvalBench() {
   const [rev, setRev] = useState('main');
   const [open, setOpen] = useState(null);
@@ -15,7 +18,7 @@ export default function RagEvalBench() {
   const gateFails = (counts.fail || 0) + (counts.warn || 0);
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-md-note={NOTE}>
       <div className={styles.head}>
         <div className={styles.revs} role="group" aria-label="Revision under test">
           {Object.entries(REVISIONS).map(([id, r]) => (
@@ -100,9 +103,9 @@ export default function RagEvalBench() {
       </table>
 
       <footer className={styles.foot}>
-        Select a row to see the expected answer, what the agent said, and the judge&rsquo;s
-        reasoning. Switch to <strong>PR #412</strong> to watch a tidy-up edit remove two
-        facts and fail the gate.
+        Select a row to see the expected answer, the agent&rsquo;s answer, and the reasoning
+        of the judge. To see how an editorial change removes two facts and blocks the CI gate,
+        switch to <strong>PR #412</strong>.
       </footer>
     </div>
   );

@@ -1,61 +1,72 @@
 ---
 title: "Data Hub: Interactive Pipeline Simulator"
-description: "An interactive artifact demonstrating how I document a modern data platform: per-node documentation, schema contracts, and metric governance for a Snowflake + dbt + Airflow + Metabase pipeline."
-sidebar_label: "Pipeline Simulator"
+description: "An interactive artifact that shows how I document a modern data platform: per-node documentation, schema contracts, and metric governance for a Snowflake, dbt, Airflow, and Metabase pipeline."
+sidebar_label: "Data Platform Docs"
 ---
 
 import Link from '@docusaurus/Link';
 
 # Data Hub: Interactive Pipeline Simulator
 
+## Introduction
+
 **DZ Data Hub** is a fictional data platform: Snowflake as the warehouse, dbt for
 transformations, Airflow for orchestration, and Metabase for consumption. This page
 demonstrates my ability as a technical writer to build mock-ups and realistic workflow
-presentations, with every layer explained in detail.
+presentations, with every layer of the platform explained in detail.
 
 <div style={{margin: '2.5rem 0'}}>
   <Link className="simulator-cta" to="/pipeline-simulator">Open the simulator →</Link>
 </div>
 
-## What the simulator shows
+## Simulator Overview
 
-The simulator traces five billing events through one pipeline: a raw landing
-table, a dbt staging model, a conformed dimension, a fact table, and finally a governed
-business metric (Trial-to-Paid Conversion Rate). Press **Run** to watch one execution unfold
-step by step, or click any node in the DAG to read its documentation.
+The simulator traces five billing events through one pipeline: a raw landing table, a dbt
+staging model, a conformed dimension, a fact table, and a governed business metric
+(Trial-to-Paid Conversion Rate). To watch one execution step by step, click **Run**. To read
+the documentation of a node, click the node in the DAG.
 
 :::note NOTE
-The sample data is deliberately imperfect. The raw layer contains a duplicate event, an
-inconsistently cased event type, and an internal test account: the three most common
-data-quality problems in event pipelines. The documentation explains where each problem
-is handled, why it is handled *there* and nowhere else, and what contract each layer
-guarantees to the next.
+The sample data is imperfect on purpose. The raw layer contains a duplicate event, an event
+type with inconsistent casing, and an internal test account: the three most common
+data-quality problems in event pipelines. The documentation explains where each problem is
+handled, why it is handled at that layer and nowhere else, and which contract each layer
+guarantees to the next one.
 :::
 
-## The documentation model
+## Documentation Model
 
-Every node carries three layers of documentation, each written for a different reader:
+Every node has three layers of documentation, each written for a different reader:
 
-1. **Overview**: purpose, ownership, grain, schedule, and freshness guarantees in plain language.
-2. **Schema**: the contract. Column-level descriptions that state what can be assumed about each field (uniqueness, casing, time zone) and what cannot.
-3. **Code**: the commented source itself. Comments capture design intent.
+1. **Overview**: the purpose, ownership, grain, schedule, and freshness guarantees,
+described in plain language.
+2. **Schema**: the contract. Column-level descriptions state what can be assumed about each
+field (uniqueness, casing, and time zone) and what cannot.
+3. **Code**: the commented source code. The comments record the design intent.
 
-The premise: documentation that lives in one narrative document goes stale, while
-documentation attached to the thing it describes is updated along with the development cycle. The simulator makes that structure tangible.
+Documentation kept in one long narrative document becomes outdated, while documentation
+attached to the object it describes is updated together with the development cycle. The
+simulator shows this structure in practice.
 
-## Metric governance
+## Metric Governance
 
-The final node treats a business metric as a documented, versioned object. Its page carries a canonical definition, split business/technical
-ownership, explicit caveats (the 30-day conversion window makes the latest month
-incomplete; account attributes reflect current state under SCD1), and a change log
-recording that the window was unified across dashboards in v1.2. Every convention shown
-in the metric (the `acc_9xx` test-account range, the naming, the window) is consistent
-with the upstream nodes, because that consistency is the whole point.
+The final node treats a business metric as a documented and versioned object. Its page
+contains the following elements:
 
-## How it is built
+- **Canonical definition**: the single agreed definition of the metric.
+- **Ownership**: separate business and technical owners.
+- **Caveats**: the 30-day conversion window makes the latest month incomplete, and account
+attributes reflect the current state (SCD Type 1).
+- **Change log**: a record that the conversion window was unified across dashboards in
+version 1.2.
 
-The simulator is a single self-contained React component: an SVG DAG with an animated
-execution run, a tabbed documentation panel, a stage-by-stage data preview, and a small
-hand-rolled syntax highlighter. It respects
-`prefers-reduced-motion` and runs entirely in the browser. The IDE-style dark theme is
-intentional: the artifact is meant to read as a working tool, not a slide.
+All conventions used in the metric (the `acc_9xx` test-account range, the naming, and the
+conversion window) are consistent with the upstream nodes. This consistency is the main
+purpose of the documentation model.
+
+## Technical Implementation
+
+The simulator is a single self-contained React component. It includes an SVG DAG with an
+animated execution run, a documentation panel with tabs, a stage-by-stage data preview, and
+a small custom syntax highlighter. The simulator respects the `prefers-reduced-motion`
+setting and runs entirely in the browser. The IDE-style dark theme is used on purpose, so that the simulator looks and behaves like a working engineering tool.

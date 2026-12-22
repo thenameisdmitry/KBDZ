@@ -68,7 +68,7 @@ const NODES = {
     rows: RAW_ROWS,
     rowNote: "5 raw events. Note the duplicate, the lowercase type, and the internal test account.",
     overview: [
-      ["Purpose", "Landing table for license lifecycle events streamed from the DZ billing system. Loaded as-is, with no cleaning or dedup: the raw layer is an audit trail, not a consumption surface."],
+      ["Purpose", "Landing table for license lifecycle events streamed from the DZ billing system. Loaded as-is, with no cleaning or dedup: the raw layer serves as an audit trail."],
       ["Owner", "Data Platform team (@data-platform)"],
       ["Schedule", "Airflow DAG ingest_billing_events, hourly at :05. SLA: data available within 90 min of event time."],
       ["Freshness", "Monitored by an Airflow sensor; alerts to #data-alerts if the source API lags > 2h."],
@@ -321,9 +321,9 @@ conversions as (
     join fct_license_events e
       on e.account_id = t.account_id
      and e.event_type = 'paid_converted'
-     -- 30-day window measured from trial start, not calendar
-     -- month: a June 25 trial converting July 10 still counts
-     -- toward June's rate.
+     -- 30-day window measured from the trial start date
+     -- (a June 25 trial converting July 10 still counts
+     -- toward June's rate).
      and e.event_date <= dateadd(day, 30, t.trial_start_date)
 
 )

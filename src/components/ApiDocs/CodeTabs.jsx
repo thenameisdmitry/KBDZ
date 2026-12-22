@@ -83,6 +83,8 @@ function CopyButton({ code }) {
  *   javascript — string (JavaScript / TypeScript snippet)
  *   label      — string (optional header label, default "Request")
  */
+const MD_LANG = { curl: 'bash', python: 'python', javascript: 'javascript' };
+
 export default function CodeTabs({ curl, python, javascript, label = 'Request' }) {
   const tabs = [
     curl && { id: 'curl', label: 'cURL', code: curl },
@@ -94,7 +96,9 @@ export default function CodeTabs({ curl, python, javascript, label = 'Request' }
   const code = (tabs.find((t) => t.id === active) || tabs[0])?.code;
 
   return (
+    <>
     <div
+      data-md-skip
       style={{
         borderRadius: '8px',
         overflow: 'hidden',
@@ -168,5 +172,16 @@ export default function CodeTabs({ curl, python, javascript, label = 'Request' }
         </code>
       </pre>
     </div>
+    {/* Every tab, for the Markdown copy of the page (scripts/build-markdown-copies.mjs). */}
+    <div hidden data-md-only>
+      <p>{label}</p>
+      {tabs.map((tab) => (
+        <React.Fragment key={tab.id}>
+          <p>{tab.label}</p>
+          <pre data-md-lang={MD_LANG[tab.id]}><code>{tab.code}</code></pre>
+        </React.Fragment>
+      ))}
+    </div>
+    </>
   );
 }

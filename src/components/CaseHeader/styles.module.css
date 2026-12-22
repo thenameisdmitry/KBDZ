@@ -1,0 +1,49 @@
+.header {
+  border: 1px solid rgba(131, 131, 131, 0.2);
+  border-left: 5px solid #a648ea;
+  border-radius: 8px;
+  padding: 18px 28px 22px;
+  margin-bottom: 40px;
+  background: rgba(166, 72, 234, 0.04);
+}
+
+.meta {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--dz-neon-soft);
+}
+
+.dot { color: #6b7280; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 32px;
+  margin: 0;
+}
+
+@media (max-width: 720px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.item { margin: 0; }
+
+.label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #999999;
+  margin-bottom: 4px;
+}
+
+.value {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--ifm-font-color-base);
+}

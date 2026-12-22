@@ -1,30 +1,30 @@
 /**
- * Three situations a real reader of these guides arrives in.
+ * Three prepared situations of a reader of these guides.
  *
  * Each question was run against the full corpus and kept only if the guides
- * answer it well. Nothing is scoped or filtered: the assistant searches all
- * five guides, exactly as a customer-facing agent would.
+ * answer it correctly. The search is not scoped or filtered: the assistant
+ * searches all five guides, in the same way as a customer-facing agent.
  */
 export const SCENARIOS = [
   {
     id: 's1',
-    tab: 'The data is incomplete',
+    tab: 'Incomplete data',
     problem:
-      'A reconciliation analyst is reviewing Security mappings and notices that some Positions carry an ISIN on one side and nothing on the other. Before accepting any of those matches, they need to know what the engine does with a value that is simply not there.',
+      'A reconciliation analyst reviews Security mappings and notices that some Positions have an ISIN on one side and no value on the other. Before accepting these matches, the analyst needs to know how the engine processes a missing value.',
     question: 'What happens when a Security value is missing on one side?',
   },
   {
     id: 's2',
-    tab: 'One Transaction, two groups',
+    tab: 'One Transaction in two groups',
     problem:
-      'A reconciliation analyst is reviewing matched Transaction groups and finds the same Transaction sitting in more than one of them. Before raising it as a defect, they need to know whether the engine does this deliberately, and on what basis it decides to link groups at all.',
+      'A reconciliation analyst reviews matched Transaction groups and finds the same Transaction in more than one group. Before reporting it as a defect, the analyst needs to know whether this is expected behavior and on what basis the engine links groups.',
     question: 'How does Cross Grouping link Transaction groups?',
   },
   {
     id: 's3',
-    tab: 'Does it meet our device policy',
+    tab: 'Device policy',
     problem:
-      'A security reviewer is clearing the Approver mobile application for the treasury team. Their device policy has one hard rule about unmanaged hardware, and they need a direct answer before signing anything.',
+      'A security reviewer approves the Approver mobile application for the treasury team. The company device policy does not allow unmanaged devices, so the reviewer needs a direct answer before signing off.',
     question: 'Does the Approver app work on jailbroken devices?',
   },
 ];

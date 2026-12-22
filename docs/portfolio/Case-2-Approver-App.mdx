@@ -2,8 +2,11 @@
 id: Case-2-Approver-App
 title: "Case 2: Approver Application Guide"
 sidebar_label: "Approver Mobile App"
+description: "A step-by-step guide to the Approver mobile application: setup, authentication, and the review and approval of Transactions on the go."
 ---
 
+import CaseHeader from '@site/src/components/CaseHeader';
+import MyDecisions from '@site/src/components/MyDecisions';
 import LightboxImage from '@site/src/components/ExpandSchemas';
 import Term from '@site/src/components/Term';
 import ClickableSteps from '@site/src/components/ClickableSteps';
@@ -11,40 +14,23 @@ import Example from '@site/src/components/Example';
 
 # Case 2: Approver Application Guide
 
-<div style={{
-  border: '1px solid rgba(131,131,131,0.2)',
-  borderLeft: '3px solid #999999',
-  borderRadius: '8px',
-  padding: '24px 28px',
-  marginBottom: '40px',
-  background: 'rgba(131,131,131,0.04)',
-}}>
+<CaseHeader items={[
+  {label: "Format", value: "Step-by-step instructional guide covering the full setup and operation of the Approver mobile application."},
+  {label: "Target Readers", value: "Transaction Manager module users, including treasury operations managers, collateral management officers, fund controllers, and credit operations specialists."},
+  {label: "Description", value: "Enables users to review, approve, or reject transactions on the go. Walks users through initial configuration, authentication, and day-to-day operations. Supports a critical routine: time-sensitive Transaction requests are verified without delay."},
+  {label: "Business Impact", value: "Closes a critical operational gap in Transaction management: the ability to approve or reject on the go. Essential when managing asset movements under credit or collateral agreements, where delays carry significant financial and contractual risk."},
+]} />
 
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 32px' }}>
+<MyDecisions>
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Format</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Step-by-step instructional guide covering the full setup and operation of the Approver mobile application.</p>
-</div>
+**Starting point.** No documentation existed for the Approver application. I wrote this guide from scratch, on my own.
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Target Readers</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Transaction Manager module users, including treasury operations managers, collateral management officers, fund controllers, and credit operations specialists.</p>
-</div>
+1. **The order of the first day.** The setup follows the order in which a new user goes through it: Licensing, Installation, First launch, and Device approval. The Approver cannot connect to the environment until an administrator approves the device.
+2. **A screenshot for each step.** The app is used on a phone, often away from the desk, so each step shows the screen that the user must see.
+3. **A section for each action.** Approve, Reject for Edit, and Lock Voucher have financial consequences, so each action is described in its own section.
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Description</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Enables users to review, approve, or reject transactions on the go. Walks users through initial configuration, authentication, and day-to-day operations. Supports a critical routine: time-sensitive Transaction requests are verified without delay.</p>
-</div>
+</MyDecisions>
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Business Impact</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Closes a critical operational gap in Transaction management: the ability to approve or reject on the go. Essential when managing asset movements under credit or collateral agreements, where delays carry significant financial and contractual risk.</p>
-</div>
-
-</div>
-</div>
----
 
 ## Introduction
 

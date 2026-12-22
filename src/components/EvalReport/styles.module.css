@@ -1,0 +1,89 @@
+/* A tool panel, dark in both themes, like the other interactive pieces. */
+
+.root {
+  border: 1px solid #3a3f52;
+  border-radius: 10px;
+  background: #161a24;
+  margin: 24px 0 32px;
+  padding: 18px 22px 8px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: #e5e7eb;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.label,
+.file {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.meta a { color: #c4b5fd; }
+
+.totals { margin: 8px 0 14px; font-size: 18px; color: #fafafa; }
+.totals b { color: #86efac; }
+.failText { color: #fca5a5; }
+
+.suite { margin-bottom: 14px; }
+
+.table {
+  display: table;
+  width: 100%;
+  margin: 6px 0 0;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table tr { background: transparent !important; border: none; }
+
+.table td {
+  border: none;
+  border-top: 1px solid #2a2f3d;
+  padding: 8px 8px 8px 0;
+  vertical-align: top;
+  color: #d1d5db;
+}
+
+.table td:last-child { text-align: right; white-space: nowrap; }
+
+.id {
+  width: 64px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  color: #9ca3af !important;
+}
+
+.badge {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.pass { color: #86efac; background: #052e16; border: 1px solid #14532d; }
+.fail { color: #fca5a5; background: #2a0a0a; border: 1px solid #7f1d1d; }
+.known { color: #fcd34d; background: #2a1f00; border: 1px solid #78350f; }
+
+.problem { margin-top: 4px; font-size: 12.5px; color: #fca5a5; }
+
+.empty { margin: 4px 0 12px; font-size: 14px; color: #9ca3af; }
+.empty code { font-size: 12.5px; }

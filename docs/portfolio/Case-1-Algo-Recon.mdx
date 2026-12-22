@@ -2,8 +2,11 @@
 id: Case-1-Algo-Recon
 title: "Case 1: Algorithmic Reconciliation Guide"
 sidebar_label: "Algorithmic Reconciliation"
+description: "A knowledge base article about the self-learning engine of Reconciliation Manager that reconciles Security entities across data sources with Fuzzy logic."
 ---
 
+import CaseHeader from '@site/src/components/CaseHeader';
+import MyDecisions from '@site/src/components/MyDecisions';
 import LightboxImage from '@site/src/components/ExpandSchemas';
 import Term from '@site/src/components/Term';
 import ClickableSteps from '@site/src/components/ClickableSteps';
@@ -11,41 +14,23 @@ import Example from '@site/src/components/Example';
 
 # Case 1: Algorithmic Reconciliation Guide
 
-<div style={{
-  border: '1px solid rgba(131,131,131,0.2)',
-  borderLeft: '5px solid #999999ff',
-  borderRadius: '8px',
-  padding: '24px 28px',
-  marginBottom: '40px',
-  background: 'rgba(167,139,250,0.04)',
-}}>
+<CaseHeader items={[
+  {label: "Format", value: "Knowledge base article examining the Algorithmic Reconciliation process at the core of the Reconciliation Manager module."},
+  {label: "Target Readers", value: "Quantitative analysts, financial data engineers, portfolio risk managers, and fund accountants."},
+  {label: "Description", value: "Original internal research and analysis of a company-developed self-learning engine algorithm, demonstrating how it reconciles Security entities across multiple data sources using Fuzzy logic."},
+  {label: "Business Impact", value: <>Used by hedge funds and banking accounting systems for daily reference data accuracy. Critical for collateral management, loan positions, cashflows, and projected portfolios. Contributed to a <strong>70% increase in module sales</strong>.</>},
+]} />
 
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 32px' }}>
+<MyDecisions>
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999ff', marginBottom: '4px' }}>Format</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Knowledge base article examining the Algorithmic Reconciliation process at the core of the Reconciliation Manager module.</p>
-</div>
+**Starting point.** No documentation existed for the Algorithmic Recon engine. I researched the engine and wrote this guide from scratch, on my own.
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999ff', marginBottom: '4px' }}>Target Readers</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Quantitative analysts, financial data engineers, portfolio risk managers, and fund accountants.</p>
-</div>
+1. **Principle before screens.** The guide explains the engine in five steps before it describes the screens. Users accept the mappings of an automated engine only when they understand how the engine found them.
+2. **Terms where they appear.** Seven terms are defined in the place where the reader first meets them, because quantitative analysts and fund accountants come to the guide with different backgrounds.
+3. **A worked example with real values.** The Pair Similarity step is calculated for real candidates, such as GLTUK2022, so the reader can check the logic of the engine on their own.
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999ff', marginBottom: '4px' }}>Description</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Original internal research and analysis of a company-developed self-learning engine algorithm, demonstrating how it reconciles Security entities across multiple data sources using Fuzzy logic.</p>
-</div>
+</MyDecisions>
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999ff', marginBottom: '4px' }}>Business Impact</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Used by hedge funds and banking accounting systems for daily reference data accuracy. Critical for collateral management, loan positions, cashflows, and projected portfolios. Contributed to a <strong>70% increase in module sales</strong>.</p>
-</div>
-
-</div>
-</div>
-
----
 
 ## Introduction
 
@@ -65,11 +50,12 @@ principles of **Algorithmic Recon**.
 </Term>
 
 <Term name = "Fuzzy logic"> 
-  A form of probability theory that calculates "degrees 
-  of truth" rather than the usual "true or false" Boolean logic. It addresses partial 
-  truth, where the truth value may range between completely true and completely false. 
-  Fuzzy logic is used in many fields, such as artificial intelligence. In the Algorithmic 
-  Recon, it powers the machine-learning process at the core of the engine.
+  A form of many-valued logic in which the truth value of a statement is a number 
+  between 0 (completely false) and 1 (completely true). Fuzzy logic extends Boolean logic, 
+  which has only these two values, to partial truth: a statement can be, for example, 
+  0.8 true. Fuzzy logic is used in many fields, such as control systems and artificial 
+  intelligence. In the Algorithmic Recon, it is used to evaluate how closely the records 
+  from different sources match.
 </Term>
 
 Security Recon runs in two phases: *ID-Based Recon* and *Algorithmic 
@@ -295,8 +281,8 @@ If there is only one candidate in the search space, the Distance equals the
 Confidence Level.
 
 **Confidence Level** and **Distance** form the axes of the Reinforcement Learning 
-matrix table. The matrix table is available on the [Reinforcement Learning screen]
-(#reinforcement-screen).
+matrix table. The matrix table is available on the
+[Reinforcement Learning screen](#reinforcement-learning).
 
 <Term name = "Reinforcement Learning matrix table"> 
 A dynamic, self-modifying table. Columns represent Confidence Level ranges and rows 
@@ -423,7 +409,7 @@ and *Reject Mapping*).
 
 ### Operational buttons
 
-The upper toolbar contains the buttons for managing Security mappings. A greyed-out 
+The upper toolbar contains the buttons for managing Security mappings. A dimmed 
 button means the action is unavailable for the selected Security. The available actions 
 are described below.
 

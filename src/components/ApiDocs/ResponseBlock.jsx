@@ -29,6 +29,7 @@ export default function ResponseBlock({ status = 200, json, label }) {
     <div style={{ marginTop: '12px', marginBottom: '8px' }}>
       {/* Header */}
       <div
+        data-md-text={`Response: ${displayLabel}`}
         style={{
           display: 'flex',
           alignItems: 'center',
@@ -67,6 +68,7 @@ export default function ResponseBlock({ status = 200, json, label }) {
 
       {/* Body */}
       <pre
+        data-md-lang={json ? 'json' : undefined}
         style={{
           margin: '0 0 24px',
           padding: json ? '18px 22px' : '14px 22px',

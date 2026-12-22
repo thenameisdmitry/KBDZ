@@ -38,6 +38,12 @@ function clean(raw) {
   s = s.replace(/<Example\s+title\s*=\s*["']([^"']+)["']\s*>([\s\S]*?)<\/Example>/g,
     (_m, title, body) => `\n${title}. ${body.trim()}\n`);
 
+  // The case header and the "My decisions" block are written for the portfolio reader:
+  // they describe the guide, and the product assistant does not index them. Indexed,
+  // they also let Case 1 win GU-04 on its summary words, which hides the heading defect.
+  s = s.replace(/<CaseHeader\s+items=\{\[[\s\S]*?\]\}\s*\/>/g, '');
+  s = s.replace(/<MyDecisions>[\s\S]*?<\/MyDecisions>/g, '');
+
   // Self-closing visual components contribute nothing retrievable.
   s = s.replace(/<(LightboxImage|ClickableSteps)[\s\S]*?\/>/g, '');
   s = s.replace(/!\[[^\]]*\]\([^)]*\)/g, '');           // images
@@ -55,6 +61,7 @@ function clean(raw) {
 
   s = s.replace(/\[([^\]]+)\]\([^)]*\)/g, '$1');        // links to their text
   s = s.replace(/[*_`]/g, '');                          // emphasis marks
+  s = s.replace(/\\([:*_`[\]])/g, '$1');               // Markdown escapes, such as M\:N
   s = s.replace(/\n{3,}/g, '\n\n');
   return s;
 }

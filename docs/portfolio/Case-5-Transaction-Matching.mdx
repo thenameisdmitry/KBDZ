@@ -2,46 +2,34 @@
 id: Case-5-Transaction-Matching
 title: "Case 5: Transaction Matching Guide"
 sidebar_label: "Transaction Matching"
+description: "A guide to algorithmic Transaction Matching: the principles of the matching engine and a walkthrough of the Transaction Matching screen."
 ---
 
+import CaseHeader from '@site/src/components/CaseHeader';
+import MyDecisions from '@site/src/components/MyDecisions';
 import LightboxImage from '@site/src/components/ExpandSchemas';
 import Term from '@site/src/components/Term';
 import Example from '@site/src/components/Example';
 
 # Case 5: Transaction Matching Guide
 
-<div style={{
-  border: '1px solid rgba(131,131,131,0.2)',
-  borderLeft: '3px solid #999999',
-  borderRadius: '8px',
-  padding: '24px 28px',
-  marginBottom: '40px',
-  background: 'rgba(131,131,131,0.04)',
-}}>
-<div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px 32px' }}>
+<CaseHeader items={[
+  {label: "Format", value: "Knowledge base guide combining an explanation of algorithmic transaction matching principles with a practical user guide for the Transaction Matching module."},
+  {label: "Target Readers", value: "Reconciliation analysts, operations analysts, accountants, and financial operations specialists responsible for validating and resolving transaction discrepancies."},
+  {label: "Description", value: "Technical reference and onboarding guide explaining the scientific principles behind algorithmic transaction matching across heterogeneous data sources. Also provides a complete walkthrough of the Transaction Matching interface supported by real-world reconciliation scenarios and live case examples."},
+  {label: "Business Impact", value: "Served as the primary reference for six of the company's largest reconciliation clients, improving adoption of advanced transaction matching workflows and reducing analyst onboarding time. The documentation also supported customer enablement efforts that contributed to two existing clients purchasing the Reconciliation Manager module."},
+]} />
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Format</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Knowledge base guide combining an explanation of algorithmic transaction matching principles with a practical user guide for the Transaction Matching module.</p>
-</div>
+<MyDecisions>
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Target Readers</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Reconciliation analysts, operations analysts, accountants, and financial operations specialists responsible for validating and resolving transaction discrepancies.</p>
-</div>
+**Starting point.** No documentation existed for algorithmic Transaction Matching. I wrote this guide from scratch, on my own.
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Description</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Technical reference and onboarding guide explaining the scientific principles behind algorithmic transaction matching across heterogeneous data sources. Also provides a complete walkthrough of the Transaction Matching interface supported by real-world reconciliation scenarios and live case examples.</p>
-</div>
+1. **Two parts.** The first part explains the working principle scenario by scenario. The second part walks through the Transaction Matching screen, so the reader understands the results of the engine before working with them.
+2. **Examples on concrete Transactions.** Four examples, a Private Equity deal and three matching modes, show the engine on concrete data. Analysts can compare the results with their own records.
+3. **The role of the user defined early.** The introduction states that the engine matches the Transactions and the user verifies the integrity of the result. This sets the expectations before the reader opens the screen.
 
-<div>
-  <p style={{ fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999999', marginBottom: '4px' }}>Business Impact</p>
-  <p style={{ fontSize: '0.9rem', color: 'var(--ifm-font-color-base)', margin: 0, lineHeight: 1.6 }}>Served as the primary reference for six of the company's largest reconciliation clients, improving adoption of advanced transaction matching workflows and reducing analyst onboarding time. The documentation also supported customer enablement efforts that contributed to two existing clients purchasing the Reconciliation Manager module.</p>
-</div>
+</MyDecisions>
 
-</div>
-</div>
 
 ## Introduction
 
@@ -101,21 +89,21 @@ accuracy and integrity. It is a multi-step procedure, shown in the diagram below
 in the algorithmic matching process. This set is assembled on the Transaction Matching 
 screen when the user starts Algorithmic Matching.
 2. **Fuzzy Transaction Matching**: the process runs in two parallel modes, 1:1 Matching 
-and M:N Matching.
+and M\:N Matching.
 3. **1:1 relations**: relations are established between a single right-side Transaction 
 (Broker) and a single left-side Transaction (House). This mode is called One-To-One and is 
 based on the calculated Confidence Level.
-4. **M:N relations**: relations are established among right-side Transactions (Broker) and 
+4. **M\:N relations**: relations are established among right-side Transactions (Broker) and 
 left-side Transactions (House). This mode is called Many-To-Many and works in several 
 combinations (Many-To-One, One-To-Many, and Many-To-Many). Matching in this mode is based 
 on the Reference Number ID.
-5. **Cross-group link identification**: an auxiliary step of the M:N relations that looks 
-for possible matches among the individual Transactions in the groups formed by M:N 
+5. **Cross-group link identification**: an auxiliary step of the M\:N relations that looks 
+for possible matches among the individual Transactions in the groups formed by M\:N 
 matching. The search is based on the Reference Number ID.
 6. **Cross-group relations**: cross-group matches are established. As a result, a single 
 Transaction can belong to two or more subgroups (for example, when it carries multiple 
 Reference Number IDs in the Description field).
-7. **Subgroups merge**: the subgroups formed by M:N mode are fused through a 1:1 match 
+7. **Subgroups merge**: the subgroups formed by M\:N mode are fused through a 1:1 match 
 established between members of different groups. This mode is called Cross Grouping through 
 1:1 Matching.
 8. **Output**: the resulting groups are displayed on the Transaction Matching grid with 
@@ -125,7 +113,7 @@ Because Transaction records are held differently across accounting institutions,
 Transaction Matching process runs in three modes:
 
 - **One-To-One**: one Transaction to one Transaction.
-- **M:N Matching**, with three variations:
+- **M\:N Matching**, with three variations:
   - **One-To-Many**: one Transaction to many Transactions.
   - **Many-To-One**: many Transactions to one Transaction.
   - **Many-To-Many**: many Transactions to many Transactions.
@@ -137,13 +125,13 @@ between the House and Counterparty sides.
 
 :::note NOTE
 The One-To-One mode follows a dedicated algorithm that involves forming a search space. 
-The One-To-Many, Many-To-One, and Many-To-Many modes are special cases of M:N matching, 
+The One-To-Many, Many-To-One, and Many-To-Many modes are special cases of M\:N matching, 
 which follows a separate algorithm based on finding and matching Transactions by their 
 Reference Number. Both matching processes run in parallel, with neither taking priority. 
-Cross Grouping runs after the 1:1 and M:N matching processes finish.
+Cross Grouping runs after the 1:1 and M\:N matching processes finish.
 :::
 
-## Case 1: One-To-One Matching
+## Scenario 1: One-To-One Matching
 
 **One-To-One Transaction Matching** connects one Transaction from the House side to one 
 Transaction from the Counterparty side. It is the simplest matching case, and the process 
@@ -192,7 +180,7 @@ logic engine, click **Reprocess**.
 :::
 
 Forming the search space from the full set of Transactions is unique to One-To-One mode; 
-it does not apply to M:N mode.
+it does not apply to M\:N mode.
 
 All manually ungrouped Transactions (those removed from groups by users) are excluded from 
 matching in later iterations of Algorithmic Matching. The system seeks new pairs and leaves 
@@ -304,9 +292,9 @@ subsequent iterations of Algorithmic Matching.
 
 </Example>
 
-## Case2: M:N Matching
+## Scenario 2: M\:N Matching
 
-**M:N Transaction Matching** applies when the number of matched entities differs between the 
+**M\:N Transaction Matching** applies when the number of matched entities differs between the 
 House and Counterparty records. To connect the Transaction records correctly, the Fuzzy 
 engine relies on the Reference Number value.
 
@@ -321,7 +309,7 @@ identify all interlinked Transactions from the House and Counterparty sides and 
 accurately. When searching for a Reference Number, the Fuzzy algorithm scans two fields: 
 the Reference Number field and the Transaction Description.
 
-M:N mode has three variations:
+M\:N mode has three variations:
 
 - One Transaction to many Transactions (One-To-Many)
 - Many Transactions to one Transaction (Many-To-One)
@@ -363,7 +351,7 @@ Transaction with the incorrect Amount) and the Description field (for the two co
 Transactions). The Transaction Matching screen then displays the group:
 ![transaction-matching-image-008](/img/case-5-transactions-matching/image008.png)
 
-1. **Grouped Transactions**: the group of Transactions matched in M:N mode. The group 
+1. **Grouped Transactions**: the group of Transactions matched in M\:N mode. The group 
 Status is Matched, and the Description shows the details of the matching process.
 2. **Expanded group with details**: the same group, expanded to show each matched 
 Transaction and its Confidence Level.
@@ -405,7 +393,7 @@ Transaction list.
 
 ![transaction-matching-image-010](/img/case-5-transactions-matching/image010.png)
 
-1. **Grouped Transactions**: the group of Transactions matched in M:N mode. The group 
+1. **Grouped Transactions**: the group of Transactions matched in M\:N mode. The group 
 Status is Matched, and the Description shows the details of the matching process.
 2. **Expanded group with details**: the same group, expanded to show every matched 
 Transaction on both sides.
@@ -432,16 +420,16 @@ result, the two groups are merged into one.
   style={{ width: '100%', maxWidth: '100%' }}
 />
 
-1. The Counterparty Transaction with ID 649130 is matched in M:N mode via the Transaction 
-Reference Number (Ref ID) T320365BGH0. Under the Fuzzy logic of M:N matching, a matching 
+1. The Counterparty Transaction with ID 649130 is matched in M\:N mode via the Transaction 
+Reference Number (Ref ID) T320365BGH0. Under the Fuzzy logic of M\:N matching, a matching 
 Ref ID in the Transaction Reference ID field yields a Confidence Level of 100%.
-2. The Counterparty Transaction with ID 650085 is matched in M:N mode via the Ref ID 
+2. The Counterparty Transaction with ID 650085 is matched in M\:N mode via the Ref ID 
 T320365BGH0. Here the Ref ID was retrieved from the Transaction Description field, so the 
 calculated Confidence Level is 95%. Transactions 649130 and 650085 are grouped as a Voucher 
 from the Broker (Counterparty side).
-3. The House Transaction with ID 640951 is matched in M:N mode via the Ref ID 4714978. A 
+3. The House Transaction with ID 640951 is matched in M\:N mode via the Ref ID 4714978. A 
 matching Ref ID in the Transaction Reference ID field yields a Confidence Level of 100%.
-4. The House Transaction with ID 637179 is matched in M:N mode via the Ref ID 4714978. 
+4. The House Transaction with ID 637179 is matched in M\:N mode via the Ref ID 4714978. 
 Again, a matching Ref ID in the Transaction Reference ID field yields a Confidence Level of 
 100%. Transactions 640951 and 637179 are grouped as a Voucher on the House side.
 5. During the parallel 1:1 matching process, Transaction 649130 (Counterparty side) and 
@@ -468,7 +456,7 @@ Transactions on the Transaction Matching screen:
 When a Transaction group created through Cross Grouping is ungrouped manually, the 1:1 
 connection between the two linking Transactions is broken and barred from future algorithmic 
 matching. This connection is excluded from the search space for 1:1 Matching, and the system 
-looks for a new pair. The M:N connections established before the Cross Grouping remain intact.
+looks for a new pair. The M\:N connections established before the Cross Grouping remain intact.
 :::
 
 ## Transaction Matching Screen

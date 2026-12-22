@@ -109,7 +109,7 @@ export default function AuthenticationPage() {
         </div>
 
         {/* ── Base URLs ── */}
-        <h2 style={H2}>Base URLs</h2>
+        <h2 id="base-urls" style={H2}>Base URLs</h2>
         <p style={PROSE}>
           Use the production URL for live integrations and the UAT URL for development and testing.
           Both environments expose the same API surface and use the same authentication flow.
@@ -205,7 +205,7 @@ export default function AuthenticationPage() {
 </div>
 
         {/* ── OAuth 2.0 flow ── */}
-        <h2 style={H2}>Authentication with OAuth 2.0</h2>
+        <h2 id="oauth" style={H2}>Authentication with OAuth 2.0</h2>
         <p style={PROSE}>
           The API uses the <strong>client credentials</strong> grant type: your application authenticates
           with its own <code style={INLINE_CODE}>client_id</code> and{' '}
@@ -240,11 +240,11 @@ export default function AuthenticationPage() {
           <span style={{ color: '#f59e0b' }}>api.dzenterprise.io</span>
         </div>
 
-        <h3 style={H3}>Step 1: Obtain a token</h3>
+        <h3 id="obtain-a-token" style={H3}>Step 1: Obtain a token</h3>
         <CodeTabs curl={TOKEN_CURL} python={TOKEN_PYTHON} javascript={TOKEN_JS} label="POST /oauth/token" />
         <ResponseBlock status={200} json={TOKEN_RESPONSE} label="200 OK" />
 
-        <h3 style={H3}>Step 2: Authenticate requests</h3>
+        <h3 id="authenticate-requests" style={H3}>Step 2: Authenticate requests</h3>
         <p style={PROSE}>
           Pass the token in the <code style={INLINE_CODE}>Authorization</code> header on every request.
           The <code style={INLINE_CODE}>X-Request-ID</code> header is optional but recommended: it
@@ -253,7 +253,7 @@ export default function AuthenticationPage() {
         <CodeTabs curl={REQUEST_CURL} python={REQUEST_PYTHON} javascript={REQUEST_JS} label="Authenticated request" />
 
         {/* ── Required headers ── */}
-<h2 style={H2}>Required headers</h2>
+<h2 id="required-headers" style={H2}>Required headers</h2>
 
 <div>
   <table style={{
@@ -326,7 +326,7 @@ export default function AuthenticationPage() {
   </table>
 </div>
         {/* ── Error responses ── */}
-        <h2 style={H2}>Authentication errors</h2>
+        <h2 id="authentication-errors" style={H2}>Authentication errors</h2>
         <p style={PROSE}>
           A missing, malformed, or expired token returns{' '}
           <code style={INLINE_CODE}>401 unauthorized</code>. A valid token without the required

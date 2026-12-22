@@ -1,0 +1,283 @@
+/* Same visual language as the Documentation Assistant and the eval bench:
+   a dark tool panel, mono labels, one neon accent for state. */
+
+.root {
+  border: 1px solid #3a3f52;
+  border-radius: 10px;
+  background: #161a24;
+  margin: 28px 0 36px;
+  padding: 6px 24px 24px;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
+  color: #e5e7eb;
+}
+
+.label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-family: 'IBM Plex Mono', monospace;
+  margin-bottom: 9px;
+}
+
+/* ── Steps ── */
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 12px;
+  flex-wrap: wrap;
+}
+
+.stepNo {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid #a648ea;
+  color: #e9c6ff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  box-shadow: 0 0 8px rgba(204, 68, 255, 0.35);
+}
+
+.stepTitle { font-size: 15px; font-weight: 600; color: #fafafa; }
+
+/* ── Readers ── */
+.roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.role {
+  text-align: left;
+  background: #12161f;
+  border: 1px solid #2a2f3d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.role:hover { border-color: #3a3f52; }
+
+.roleActive {
+  border-color: #a648ea;
+  box-shadow: 0 0 0 1px #a648ea, 0 0 14px rgba(204, 68, 255, 0.25);
+}
+
+.roleName { font-size: 14.5px; font-weight: 600; color: #fafafa; }
+
+.roleAudience {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a78bfa;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.roleSummary { font-size: 13px; line-height: 1.5; color: #9ca3af; }
+
+/* ── Switches ── */
+.switch {
+  margin-left: auto;
+  display: inline-flex;
+  border: 1px solid #3a3f52;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.switchBtn {
+  background: transparent;
+  border: none;
+  color: #8a8f9c;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+.switchBtn + .switchBtn { border-left: 1px solid #3a3f52; }
+
+.switchOn { background: #2a1640; color: #f0d9ff; }
+.switchOff { background: #3a1414; color: #fca5a5; }
+
+/* ── Token and tree ── */
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+.panel {
+  background: #12161f;
+  border: 1px solid #2a2f3d;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.token {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  background: #0d1117;
+  border: 1px solid #2a2f3d;
+  border-radius: 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #c4b5fd;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.grants { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+
+.grant {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: #e5e7eb;
+  background: #1b2030;
+  border: 1px solid #3a3f52;
+  border-radius: 5px;
+  padding: 2px 8px;
+}
+
+.count { margin: -2px 0 10px; font-size: 13px; color: #9ca3af; }
+
+.tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+.tree ul { padding-left: 14px; border-left: 1px solid #2a2f3d; margin: 4px 0 8px 4px; }
+
+.module { margin-bottom: 4px; }
+.moduleName { font-size: 13.5px; font-weight: 600; color: #fafafa; }
+
+.page {
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: #d1d5db;
+}
+
+.locked { color: #4b5563; }
+.locked > span:first-child { text-decoration: line-through; text-decoration-color: #4b5563; }
+
+.tag, .need {
+  margin-left: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.tag { color: #86efac; background: #052e16; border: 1px solid #14532d; }
+.need { color: #fca5a5; background: #2a0a0a; border: 1px solid #7f1d1d; }
+
+/* ── Questions ── */
+.questions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.question {
+  background: transparent;
+  border: 1px solid #3a3f52;
+  border-radius: 999px;
+  color: #9ca3af;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.question:hover { color: #fafafa; }
+.questionActive { border-color: #a648ea; color: #fafafa; background: #1b2030; }
+
+.questionText { margin: 14px 0 12px; font-size: 16px; color: #fafafa; }
+
+/* ── MCP trace ── */
+.trace {
+  background: #0d1117;
+  border: 1px solid #2a2f3d;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  line-height: 1.8;
+  color: #c9ccd4;
+  overflow-x: auto;
+}
+
+.trace b { color: #e9c6ff; font-weight: 600; }
+.indent { padding-left: 18px; white-space: nowrap; }
+.arrow { color: #a648ea; }
+.ok { color: #4ade80; }
+.no { color: #6b7280; }
+.bad { color: #f87171; font-weight: 700; }
+.traceNote { color: #6b7280; }
+
+/* ── Answer ── */
+.answer {
+  margin-top: 12px;
+  background: #12161f;
+  border: 1px solid #2a2f3d;
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+.answerHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.verdict {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-family: 'IBM Plex Mono', monospace;
+  border-radius: 4px;
+  padding: 3px 8px;
+  margin-bottom: 9px;
+}
+
+.verdictGood { color: #86efac; background: #052e16; border: 1px solid #14532d; }
+.verdictWarn { color: #fcd34d; background: #2a1f00; border: 1px solid #78350f; }
+.verdictBad { color: #fca5a5; background: #2a0a0a; border: 1px solid #7f1d1d; }
+
+.answerText { margin: 0; font-size: 16px; line-height: 1.7; color: #e5e7eb; }
+
+.leakText {
+  background: rgba(248, 113, 113, 0.14);
+  box-shadow: inset 0 -2px 0 #f87171;
+  color: #fecaca;
+}
+
+.accessNote { color: #fcd34d; }
+
+.sources { margin: 10px 0 0; font-size: 13px; color: #9ca3af; }
+.leakSource { color: #f87171; }
+
+.footnote {
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #2a2f3d;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #9ca3af;
+}

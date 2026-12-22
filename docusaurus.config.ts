@@ -6,7 +6,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Dmitrii Zhukov',
-  tagline: 'Senior Technical Writer and Product Documentation Lead. I build documentation systems for fintech and B2B SaaS products: knowledge bases, API references, and content that holds up when an AI retrieval system is the one reading it.',
+  tagline: "Knowledge Architect and Lead Technical Writer. I design knowledge bases for people and AI assistants: a single source of truth, access rights based on product roles, and answers verified by automated tests.",
   favicon: 'img/Label.png',
 
   // Set the production url of your site here
@@ -45,12 +45,12 @@ const config: Config = {
       {
         docs: {
           sidebarPath: './sidebars.ts',
+          // Fills in "N min read · N words" on case pages. See the plugin file.
+          remarkPlugins: [require('./src/remark/word-count')],
           sidebarCollapsible: true,
           sidebarCollapsed: false,
-          // Please change this to your repo.
-          // Remove this to remove the "edit this page" links.
-          //editUrl:
-          //  'https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/',
+          // Shown as "View source on GitHub" (see src/theme/EditThisPage).
+          editUrl: 'https://github.com/thenameisdmitry/KBDZ/blob/main/',
         },
         blog: {
           routeBasePath: 'articles',
@@ -133,9 +133,10 @@ const config: Config = {
     // Replace with your project's social card
     image: 'img/social-card.png',
     colorMode: {
-        defaultMode: 'dark',
-        disableSwitch: true,
-        respectPrefersColorScheme: false,
+      // Dark is the identity of the site; light is there for readers who want it.
+      defaultMode: 'dark',
+      disableSwitch: false,
+      respectPrefersColorScheme: false,
     },
     tableOfContents: {
       minHeadingLevel: 2,
@@ -158,16 +159,13 @@ navbar: {
       label: 'Portfolio',
       position: 'left',
       to: '/docs/portfolio/portfolio-overview',
+      activeBasePath: '/docs/portfolio',
     },
     {
-      label: 'API Documentation',
+      label: 'API',
       position: 'left',
-      to: '/api',    
-    },
-   {
-      label: 'My Blog',
-      position: 'left',
-      to: '/blog',
+      to: '/api',
+      activeBasePath: '/api',
     },
     {
       label: 'My Expertise',
@@ -186,7 +184,13 @@ navbar: {
   ],
 },
     footer: {
-      style: 'dark',
+      style: 'light',
+      links: [
+        {label: 'Blog', to: '/blog'},
+        {label: 'LinkedIn', href: 'https://www.linkedin.com/in/dmitrii-zhukov-71b94222b/'},
+        {label: 'GitHub', href: 'https://github.com/thenameisdmitry/'},
+        {label: 'Email', href: 'mailto:storiesbydz@gmail.com'},
+      ],
       copyright: `Copyright © ${new Date().getFullYear()} Dmitrii Zhukov. Built with Docusaurus.`,
     },
     prism: {

@@ -159,32 +159,34 @@ export default function ConventionsPage() {
           <div className={styles.pageHeaderMeta}>Getting Started</div>
           <h1 className={styles.pageTitle}>Conventions</h1>
           <p className={styles.pageSubtitle}>
-            Rules that hold across every endpoint: how collections are paged, filtered, and sorted;
-            how rate limits and retries behave; how to make writes safe to repeat; and how the API
-            versions and deprecates itself. Read this once and the endpoint pages become reference
-            material rather than instructions.
+            This page describes the rules that apply to every endpoint of the DZ Enterprise API:
+            pagination, filtering and sorting, rate limits, idempotency, versioning, and data
+            formats. Because these rules are the same for all resources, the endpoint pages do not
+            repeat them.
           </p>
           <div className={styles.pageAccent} />
         </div>
 
         {/* ── Pagination ── */}
-        <h2 style={H2}>Pagination</h2>
+        <h2 id="pagination" style={H2}>Pagination</h2>
         <p style={PROSE}>
-          Every collection endpoint returns the same envelope and accepts the same two parameters.
-          A <code style={INLINE_CODE}>limit</code> above 100 is clamped to 100 rather than
-          rejected, so always read the <code style={INLINE_CODE}>limit</code> the response reports
-          back rather than the one you sent.
+          Every collection endpoint returns the same list envelope and accepts the same two
+          parameters, <code style={INLINE_CODE}>limit</code> and{' '}
+          <code style={INLINE_CODE}>offset</code>. The maximum page size is 100. When a request
+          contains a <code style={INLINE_CODE}>limit</code> above 100, the API reduces the value to 100 and processes the request. Therefore, the client must
+          use the <code style={INLINE_CODE}>limit</code> value returned in the response. The parameters and the envelope are described below:
         </p>
 
         <ParamTable caption="Pagination parameters" params={PAGE_PARAMS} />
         <FieldTable caption="List envelope" fields={ENVELOPE_FIELDS} />
         <ResponseBlock status={200} json={LIST_ENVELOPE} />
 
-        <h3 style={H3}>Walking every page</h3>
+        <h3 id="walking-every-page" style={H3}>Retrieving every page</h3>
         <p style={PROSE}>
-          Stop when <code style={INLINE_CODE}>offset</code> reaches{' '}
-          <code style={INLINE_CODE}>total</code>. Do not stop on a short page: a filter applied
-          after paging can legitimately return fewer rows than the limit while more pages remain.
+          To retrieve all records, request pages until <code style={INLINE_CODE}>offset</code>{' '}
+          reaches <code style={INLINE_CODE}>total</code>. A page with fewer records than the limit
+          does not mean that the collection has ended, because a filter applied after paging can
+          return a short page while more pages remain. See the example below:
         </p>
         <CodeTabs
           curl={PAGE_CURL}
@@ -194,47 +196,54 @@ export default function ConventionsPage() {
         />
 
         {/* ── Filtering and sorting ── */}
-        <h2 style={H2}>Filtering and sorting</h2>
+        <h2 id="filtering-and-sorting" style={H2}>Filtering and sorting</h2>
         <p style={PROSE}>
-          Each endpoint documents its own filters, such as{' '}
+          Each endpoint documents its own filters (for example,{' '}
           <code style={INLINE_CODE}>status</code> on Accounts or{' '}
-          <code style={INLINE_CODE}>account_id</code> on Transactions. Multiple filters combine
-          with AND. The parameters below work on every collection.
+          <code style={INLINE_CODE}>account_id</code> on Transactions). When a request contains
+          several filters, the API combines them with AND. The parameters listed below are
+          available on every collection:
         </p>
         <ParamTable caption="Common query parameters" params={SORT_PARAMS} />
         <p style={PROSE}>
-          Results are sorted by <code style={INLINE_CODE}>-created_at</code> unless you say
-          otherwise, so the newest record comes first. Sorting is applied before paging.
+          By default, results are sorted by <code style={INLINE_CODE}>-created_at</code>, so the
+          newest record comes first. Sorting is applied before paging.
         </p>
 
         {/* ── Rate limits ── */}
-        <h2 style={H2}>Rate limits</h2>
+        <h2 id="rate-limits" style={H2}>Rate limits</h2>
         <p style={PROSE}>
-          Requests are limited per client, per environment: <strong>600 requests per minute</strong>{' '}
-          on production and <strong>120 requests per minute</strong> on UAT. Exceeding the limit
-          returns <code style={INLINE_CODE}>429 rate_limit_exceeded</code>. Every response carries
-          your current budget, so you can throttle before you are throttled.
+          Requests are limited per client and per environment:{' '}
+          <strong>600 requests per minute</strong> on production and{' '}
+          <strong>120 requests per minute</strong> on UAT. When a client exceeds the limit, the API
+          returns <code style={INLINE_CODE}>429 rate_limit_exceeded</code>. Every response
+          contains the headers listed below, which show the remaining budget. Based on these
+          values, the client can reduce its request rate before it reaches the limit.
         </p>
         <FieldTable caption="Rate limit headers" fields={RATE_HEADERS} />
         <p style={PROSE}>
-          See <a href="/api/errors" style={{ color: '#a78bfa' }}>Errors</a> for the retry pattern
-          that honours <code style={INLINE_CODE}>Retry-After</code>.
+          For the retry pattern that waits for the{' '}
+          <code style={INLINE_CODE}>Retry-After</code> interval, see{' '}
+          <a href="/api/errors" style={{ color: '#a78bfa' }}>Errors</a>.
         </p>
 
         {/* ── Idempotency ── */}
-        <h2 style={H2}>Idempotency</h2>
+        <h2 id="idempotency" style={H2}>Idempotency</h2>
         <p style={PROSE}>
           <code style={INLINE_CODE}>GET</code>, <code style={INLINE_CODE}>PATCH</code>, and{' '}
-          <code style={INLINE_CODE}>DELETE</code> are idempotent by definition: repeating them
-          leaves the resource in the same state. <code style={INLINE_CODE}>POST</code> is not, and
-          a timeout leaves you unable to tell whether the resource was created.
+          <code style={INLINE_CODE}>DELETE</code> requests are idempotent: repeating them leaves
+          the resource in the same state. <code style={INLINE_CODE}>POST</code> requests are not
+          idempotent. If a <code style={INLINE_CODE}>POST</code> request times out, the client
+          cannot tell whether the resource was created, and a simple retry can create a
+          duplicate.
         </p>
         <p style={PROSE}>
-          Send an <code style={INLINE_CODE}>Idempotency-Key</code> header with every{' '}
-          <code style={INLINE_CODE}>POST</code>. Generate a UUID per logical operation, not per
-          HTTP attempt, and reuse it on retries. The first request with a given key is processed;
-          any later request with the same key returns the original response instead of creating a
-          second resource. Keys are retained for 24 hours.
+          To make a <code style={INLINE_CODE}>POST</code> request safe to repeat, send an{' '}
+          <code style={INLINE_CODE}>Idempotency-Key</code> header with it. Generate one UUID for each logical operation and reuse it on every retry of that
+          operation. The API processes
+          the first request with a given key. Any later request with the same key returns the original
+          response, and the API does not create a second resource. Keys are retained for 24
+          hours.
         </p>
         <CodeTabs
           curl={IDEMPOTENCY_CURL}
@@ -244,15 +253,15 @@ export default function ConventionsPage() {
         />
 
         {/* ── Versioning ── */}
-        <h2 style={H2}>Versioning and deprecation</h2>
+        <h2 id="versioning-and-deprecation" style={H2}>Versioning and deprecation</h2>
         <p style={PROSE}>
-          The major version is part of the path: <code style={INLINE_CODE}>/v1</code>. It changes
-          only for a breaking change, and two major versions run in parallel for at least twelve
-          months.
+          The major version is part of the path (<code style={INLINE_CODE}>/v1</code>). It
+          changes only when a breaking change is introduced, and two major versions run in
+          parallel for at least twelve months.
         </p>
         <p style={PROSE}>
-          The following are <strong>not</strong> breaking changes, and your client must tolerate
-          them without a release:
+          The following changes are <strong>not</strong> breaking, and client applications must
+          handle them without a new release:
         </p>
         <ul style={{ ...PROSE, paddingLeft: '22px' }}>
           <li>A new field added to a response object.</li>
@@ -261,27 +270,29 @@ export default function ConventionsPage() {
           <li>A new endpoint or a new error code.</li>
         </ul>
         <p style={PROSE}>
-          When an endpoint is deprecated, its responses carry a{' '}
-          <code style={INLINE_CODE}>Deprecation</code> header with the date it was announced and a{' '}
-          <code style={INLINE_CODE}>Sunset</code> header with the date it stops responding. Both
-          are announced in the changelog before the header appears.
+          When an endpoint is deprecated, its responses contain a{' '}
+          <code style={INLINE_CODE}>Deprecation</code> header with the announcement date and a{' '}
+          <code style={INLINE_CODE}>Sunset</code> header with the date when the endpoint stops
+          responding. Both dates are published in the changelog before the headers appear.
         </p>
 
         {/* ── Data formats ── */}
-        <h2 style={H2}>Data formats</h2>
+        <h2 id="data-formats" style={H2}>Data formats</h2>
         <p style={PROSE}>
-          The API accepts and returns <code style={INLINE_CODE}>application/json</code> only, and
-          field names are lower case with underscores.
+          The API accepts and returns <code style={INLINE_CODE}>application/json</code> only.
+          Field names are written in lowercase with underscores. The formats used across the API
+          are described below:
         </p>
         <FieldTable caption="Formats used across the API" fields={FORMATS} />
 
-        <h3 style={H3}>Null and absent</h3>
+        <h3 id="null-and-absent" style={H3}>Null and absent fields</h3>
         <p style={PROSE}>
-          A <code style={INLINE_CODE}>null</code> field is present and deliberately empty. An
-          absent field was not returned at all, usually because your token lacks the scope to see
-          it. On <code style={INLINE_CODE}>PATCH</code>, sending{' '}
-          <code style={INLINE_CODE}>null</code> clears a value, whereas omitting the field leaves
-          it untouched.
+          A <code style={INLINE_CODE}>null</code> field is present in the response and
+          intentionally empty. An absent field is not returned at all, usually because the token
+          does not have the scope required to see it. In a{' '}
+          <code style={INLINE_CODE}>PATCH</code> request, sending{' '}
+          <code style={INLINE_CODE}>null</code> clears the value, whereas omitting the field
+          leaves the value unchanged.
         </p>
 
         <div style={CAPTION}>Related</div>

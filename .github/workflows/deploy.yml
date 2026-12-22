@@ -15,7 +15,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -23,6 +23,12 @@ jobs:
 
       - name: Build site
         run: npm run build
+
+      # Writes build/evals/report.json, which the RAG Evaluation page shows.
+      # Merges are gated in docs-evals.yml; here the report is published as is.
+      - name: Run the eval suite
+        run: npm run evals
+        continue-on-error: true
 
       - name: Deploy to gh-pages
         uses: peaceiris/actions-gh-pages@v4

@@ -5,7 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "build": "docusaurus build",
+    "build": "docusaurus build && node scripts/build-markdown-copies.mjs",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -13,9 +13,11 @@
     "write-translations": "docusaurus write-translations",
     "write-heading-ids": "docusaurus write-heading-ids",
     "typecheck": "tsc",
+    "cv": "node scripts/build-cv.mjs",
     "gen-api": "docusaurus gen-api-docs dz",
     "clean-api": "docusaurus clean-api-docs dz",
-    "gen-rag-corpus": "node scripts/build-rag-corpus.mjs"
+    "gen-rag-corpus": "node scripts/build-rag-corpus.mjs",
+    "evals": "node scripts/run-evals.mjs"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.1",
@@ -33,7 +35,15 @@
     "@docusaurus/module-type-aliases": "3.9.2",
     "@docusaurus/tsconfig": "3.9.2",
     "@docusaurus/types": "^3.10.1",
-    "typescript": "~5.6.2"
+    "cheerio": "^1.0.0-rc.12",
+    "docx": "^9.18.0",
+    "js-yaml": "^4.3.3",
+    "rehype-parse": "^9.0.1",
+    "rehype-remark": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-stringify": "^11.0.0",
+    "typescript": "~5.6.2",
+    "unified": "^11.0.5"
   },
   "browserslist": {
     "production": [

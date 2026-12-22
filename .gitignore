@@ -15,3 +15,6 @@ Thumbs.db
 
 # IDE
 .vscode/
+
+# Private CV copies that name the current employer
+cv/private/

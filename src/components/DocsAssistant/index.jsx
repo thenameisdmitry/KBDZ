@@ -7,7 +7,7 @@ import styles from './styles.module.css';
 
 const VERDICTS = {
   grounded: {label: 'Answer found in the guides', className: styles.verdictGood},
-  partial: {label: 'Only partly supported', className: styles.verdictWarn},
+  partial: {label: 'Partly answered by the guides', className: styles.verdictWarn},
   none: {label: 'Not answered by the guides', className: styles.verdictBad},
 };
 
@@ -22,6 +22,9 @@ function Highlighted({text, queryTerms}) {
     part.hit ? <mark key={i} className={styles.hit}>{part.text}</mark> : <span key={i}>{part.text}</span>,
   );
 }
+
+// What the Markdown copy of the page says in place of the assistant.
+const NOTE = 'Documentation Assistant: ask a question about the five product guides. The assistant ranks their passages with BM25, quotes the best passage with its source, and shows whether the passage answers the question.';
 
 export default function DocsAssistant() {
   const [tab, setTab] = useState(0);
@@ -99,7 +102,7 @@ export default function DocsAssistant() {
   const settled = phase === 'done';
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} data-md-note={NOTE}>
       {/* ── The reader's situation ── */}
       <div className={styles.tabs} role="tablist" aria-label="Reader situation">
         {SCENARIOS.map((s, i) => (
@@ -187,8 +190,9 @@ export default function DocsAssistant() {
             </>
           ) : (
             <p className={styles.empty}>
-              Nothing in the five guides answers this question. A generative assistant asked
-              the same thing would be free to invent the missing detail.
+              The five guides do not contain an answer to this question. In this situation, a
+              generative assistant can invent the missing details. For this reason, this assistant only
+              quotes the guides and does not generate text.
             </p>
           )}
         </section>
@@ -229,10 +233,10 @@ export default function DocsAssistant() {
               </dl>
 
               <p className={styles.explain}>
-                Each passage is scored with BM25: a term counts for more when it is rare
-                across the corpus and appears often in one passage, and long passages are
-                penalised so they cannot win on length alone. The highlighted words below
-                are the question terms the passage actually contains.
+                Each passage is scored with BM25. A term receives a higher weight when it is
+                rare across the corpus and frequent in one passage, and long passages are
+                penalized so that length alone does not raise their score. The highlighted
+                words below are the question terms that the passage contains.
               </p>
 
               {top.map((r, i) => (
@@ -258,8 +262,8 @@ export default function DocsAssistant() {
 
               <p className={styles.foot}>
                 The answer is quoted from the highest-scoring passage, starting at the
-                sentence carrying the most question terms. Nothing is generated, so the
-                assistant cannot state a fact the guides do not contain.
+                sentence that contains the most question terms. Because the assistant does not
+                generate text, it cannot state a fact that the guides do not contain.
               </p>
             </div>
           )}

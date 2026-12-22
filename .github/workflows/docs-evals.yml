@@ -1,0 +1,51 @@
+name: Documentation evals
+
+# Runs the eval suite in evals/ on every pull request that changes the
+# documentation, the questions, or the retriever. A failing case blocks the
+# merge: the change removed or buried a fact an answer depends on.
+#
+# The same build feeds the MCP server in mcp/, so its smoke test runs here too.
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'src/pages/api/**'
+      - 'evals/**'
+      - 'scripts/run-evals.mjs'
+      - 'scripts/build-markdown-copies.mjs'
+      - 'src/components/DocsAssistant/**'
+      - 'mcp/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            mcp/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build the site the suite reads from
+        run: npm run build
+
+      - name: Run the eval suite
+        run: npm run evals
+
+      - name: Check the MCP server against the same build
+        working-directory: mcp
+        run: |
+          npm ci
+          npm run check -- --source ../build

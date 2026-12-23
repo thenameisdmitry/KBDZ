@@ -11,7 +11,7 @@ Knowledge Architect · Lead Technical Writer
 
 I design knowledge bases for people and AI assistants: a single source of truth, access rights based on product roles, and answers verified by automated tests.
 
-[Current Work](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/permission-aware-kb) · [Download CV](https://thenameisdmitry.github.io/KBDZ/assets/files/CV%20Dmitrii%20Zhukov-c74cdcea39435b6a2ee6291e9b056dbf.pdf)
+[Current Work](https://thenameisdmitry.github.io/KBDZ/docs/portfolio/permission-aware-kb) · [Download CV](https://thenameisdmitry.github.io/KBDZ/assets/files/CV%20Dmitrii%20Zhukov-47a702d1bd260e17fd77c4b499ae2029.pdf)
 
 ## Selected work
 

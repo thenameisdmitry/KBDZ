@@ -24,7 +24,7 @@ The work is based on three principles:
 The Hazeltree knowledge base grew to **200+ guides across 18 product modules** and remained easy to navigate, because the architecture was defined before the content. It is based on the following rules:
 
 - **One structure for all modules**: every module follows the same pattern (overview, setup, workflows, reference, and troubleshooting). As a result, users who learn one module can navigate any other.
-- **Single source of truth**: shared content (glossary terms, common procedures, and screenshots of shared interface elements) is stored in one place and reused in every guide that needs it. This approach raised content reuse to **about 80%** and turned global updates into a change of one file.
+- **Single source of truth**: shared content (glossary terms, common procedures, and screenshots of shared interface elements) is stored in one place and reused in every guide that needs it. This approach increased content reuse by **about 80%** and turned global updates into a change of one file.
 - **Layered depth**: each guide can be read at three levels: the headings, the workflow, or the reference tables. Therefore, the same document serves both a new user and an expert.
 
 ## Docs-as-Code Pipeline

@@ -30,7 +30,7 @@ Technical writing • Documentation strategy • Knowledge management • Develo
 
 - Architected and launched a client-facing **Knowledge Base of 200+ guides across 18 product modules** in MadCap Flare.
 - Built and shipped a **public OpenAPI/Swagger portal covering 70+ endpoints** with full versioning, enabling clients to self-integrate via the public API.
-- Established a **docs-as-code workflow** that raised content reusability to **\~80%** and standardized both client-facing and internal documentation.
+- Established a **docs-as-code workflow** that increased content reuse by **\~80%** and standardized both client-facing and internal documentation.
 - Wrote a Python script that **automates the release-notes data-retrieval cycle**, before AI tools became part of the documentation workflow. Later, integrated AI into the documentation pipeline and **doubled delivery throughput**.
 - Built and led a **technical writing team of three**: hired the other two writers and owned **quarterly documentation release cycles** end to end. Contributed to **product planning and feature scoping across 5 platform modules**: Cash Manager, Transaction Manager, Debt Management, HTInstaller Wizard, and Documentation.
 - Produced **50+ training presentations** for clients and internal teams, shortening client onboarding by \~15%.
@@ -54,7 +54,7 @@ Examples of the AI and retrieval work are available in the [Knowledge Systems & 
 
 ## Additional details
 
-- **Languages:** English (C1) • Ukrainian (advanced) • Russian (native) • German (B2) • Serbian (beginner)
+- **Languages:** English (C1) • Ukrainian (advanced) • Russian (native) • German (B1) • Serbian (beginner)
 - **Education:** Specialist Degree in Information Systems Engineering (Economics & Management), Saint Petersburg State University of Engineering and Economics, 2008–2013 • Exchange Program in Computer Science & Mathematics, HTW Dresden (Hochschule für Technik und Wirtschaft), Germany, 2010–2011
 - **References and recommendations:** Available on request.
 - **Writing:** [articles](https://thenameisdmitry.github.io/KBDZ/blog) on documentation practice, team leadership, and AI-assisted workflows.

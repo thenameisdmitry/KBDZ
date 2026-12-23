@@ -2,198 +2,207 @@
 #
 # Inline formatting: **bold** and [text](url). Everything else is plain text.
 #
-# The public CV does not name the current employer: `employer` below is what
-# the public file shows. To build a private copy with the real name, pass it on
-# the command line, so that the name is never stored in this repository:
+# The public CV does not name the current employer: `employer_note` is what the
+# public file shows in place of the name. To build a private copy with the real
+# name, pass it on the command line, so that the name is never stored in this
+# repository:
 #
 #   npm run cv -- --employer "Company name"
 #
 # The private copy (PDF and Word) is written to cv/private/, which git ignores.
+#
+# Layout: the PDF has two pages. Page 1 shows Stack and Languages in the side
+# column, page 2 shows Education and Portfolio. Experience starts on page 1 and
+# continues on page 2 from the company, role, group, or bullet marked
+# `page_break_before: true` (a bullet with the marker is written as {text,
+# page_break_before}). The build stops with an error if a page overflows.
 
 name: Dmitrii Zhukov
-title: Knowledge Architect | Lead Technical Writer
+title: Knowledge Architect · Lead Technical Writer
+tagline: RAG · AI-ready content · knowledge bases · docs-as-code · API · AI workflows
 
+# Header contacts, right column. `accent` lines are shown in cyan.
 contacts:
+  - label: Location
+    text: Belgrade, Serbia · work permit
+    accent: true
+  - text: Open to relocation
+    accent: true
   - label: Email
     text: storiesbydz@gmail.com
     url: mailto:storiesbydz@gmail.com
   - label: Phone
-    text: "+447442896202"
-  - label: Location
-    text: Belgrade, Serbia, work permit, open to relocation
-  - label: Portfolio
-    text: thenameisdmitry.github.io/KBDZ
-    url: https://thenameisdmitry.github.io/KBDZ/
+    text: +44 7442 896202
+  - label: Telegram
+    text: "@moneywrapping"
+    url: https://t.me/moneywrapping
   - label: LinkedIn
     text: linkedin.com/in/dmitrii-zhukov-71b94222b
     url: https://www.linkedin.com/in/dmitrii-zhukov-71b94222b/
   - label: GitHub
     text: github.com/thenameisdmitry
     url: https://github.com/thenameisdmitry/
+  - label: Portfolio
+    text: thenameisdmitry.github.io/KBDZ
+    url: https://thenameisdmitry.github.io/KBDZ/
 
-summary: >-
-  **Knowledge Architect** and **Lead Technical Writer** with ten years of experience in
-  fintech, asset management, and B2B SaaS. Builds documentation ecosystems for people and AI
-  assistants: knowledge bases, developer portals, API documentation, release notes, and
-  training materials. Designs knowledge systems with a single source of truth, access
-  rights based on product roles, and answers verified by automated tests. Strong background
-  in team leadership, product planning, implementation, and client support.
+stack:
+  - label: AI & RAG
+    items: ["Claude (Claude Code, skills, connectors)", MCP, ChatGPT, prompt engineering, RAG pipelines, retrieval evals in CI, llms.txt]
+  - label: Knowledge bases
+    items: [MadCap Flare, Docusaurus, Writerside, Document 360, Confluence, Notion, SharePoint]
+  - label: Docs-as-code
+    items: [Markdown/MDX, XML, DITA, Git/GitHub, GitHub Actions, JS/TS]
+  - label: API
+    items: [OpenAPI/Swagger, Postman, Insomnia]
+  - label: Scripting & data
+    items: ["Python (Azure DevOps SDK, python-docx)", SQL]
+  - label: Platforms
+    items: [AWS, SQL Server, Windows Server, Octopus Deploy]
+  - label: Delivery
+    items: [Jira, Azure DevOps/TFS, Aha!, Zendesk, Slack]
+  - label: Visuals
+    items: [Snagit, Figma, Photoshop, Illustrator, UML]
 
-competencies:
-  - Knowledge architecture
-  - Information architecture
-  - Documentation strategy
-  - Documentation for AI retrieval (RAG)
-  - LLM evaluation and regression testing
-  - Access models for documentation
-  - Developer and API documentation
-  - Docs-as-code and DITA
-  - CI/CD
-  - Team leadership
-  - Release coordination
-  - Product planning and feature scoping
-  - Business requirements analysis
-  - UX writing
-  - Product implementation and client onboarding
+languages:
+  - {name: English, level: C1}
+  - {name: Russian, level: Native}
+  - {name: Ukrainian, level: Advanced}
+  - {name: German, level: B1}
+  - {name: Serbian, level: Beginner}
 
-skills:
-  - label: Authoring and docs-as-code
-    items: [Docusaurus, MadCap Flare, Markdown, MDX, TypeScript, XML, GitHub, TFS, MS Office]
-  - label: AI
-    items: ["Claude (Claude Code, skills, connectors)", MCP, RAG pipelines, Retrieval evaluation sets, LLM-as-judge, Eval gates in CI, llms.txt, ChatGPT]
-  - label: API and data
-    items: [OpenAPI/Swagger, Postman, Insomnia, Python, SQL]
-  - label: Collaboration and design
-    items: [Jira, Confluence, Notion, SharePoint, Slack, Aha, Adobe Photoshop, Adobe Illustrator, Snagit, UML]
-  - label: Infrastructure
-    items: [AWS, Azure, Zendesk, Zabbix, MS Exchange]
+profile: >-
+  Knowledge Architect and Lead Technical Writer with ten years in B2B fintech SaaS for hedge
+  funds and institutional banks. I design knowledge bases for people and AI assistants: a
+  single source of truth, access rights based on product roles, and answers verified by
+  automated tests. At Hazeltree, I built the documentation system from zero and cut the
+  support workload by ~30%.
 
-languages: English (C1), Ukrainian (advanced), Russian (native), German (B2), Serbian (beginner).
+focus:
+  title: AI & Knowledge Engineering
+  items:
+    - label: RAG mechanisms
+      text: retrieval pipelines and eval sets in CI that keep AI answers tied to approved, current content.
+    - label: Knowledge base architecture
+      text: information architecture, taxonomy, and content models; KCS (Knowledge-Centered Service) practices.
+    - label: AI-ready content
+      text: modular, structured, single-sourced docs-as-code content that chunks, retrieves, and reuses cleanly.
+    - label: AI writing workflows
+      text: Claude Code with skills, connectors, and MCP servers; prompt engineering; Python automation.
 
 experience:
   - company: Product company
-    employer: name available on request
-    location: Belgrade, Serbia
+    employer_note: Name available on request
+    summary: Cross-functional team of 60 people
+    dates: Oct 2026 – Present
     roles:
-      - title: Lead Technical Writer | Knowledge Architect
-        dates: October 2026 – Present
-        bullets:
-          - label: Knowledge Architecture
-            text: >-
-              Built a single Docusaurus knowledge base for an internal backend of 60 modules
-              that is used to configure projects for different markets. Collected scattered
-              documents into one source of truth that is reviewed and released like code.
-          - label: Access Model
-            text: >-
-              Designed a permission-aware documentation model based on the backend roles. The
-              documentation server verifies the JWT issued by the backend and shows each
-              reader only the modules and screens that their role allows.
-          - label: AI Integration
-            text: >-
-              Developing an MCP server that gives AI assistants access to the knowledge base
-              under the same access rules, with tests that run every question once for each
-              role.
-          - label: Collaboration
-            text: >-
-              Works with a cross-functional team of 60 people: product managers, developers,
-              QA engineers, and core platform engineers.
+      - title: Lead Technical Writer & Knowledge Architect
+        location: Belgrade, Serbia
+        groups:
+          - bullets:
+              - >-
+                Building a single Docusaurus knowledge base for an internal backend of 60
+                modules: scattered documents become one source of truth, reviewed and
+                released like code.
+              - >-
+                Designed a permission-aware access model: the documentation server verifies the
+                backend JWT and shows each reader only the modules and screens that their role
+                allows.
+              - >-
+                Developing an MCP server that gives AI assistants the same access rules, with
+                tests that run every question once for each role.
 
   - company: Hazeltree
-    location: Bournemouth, United Kingdom
-    url: https://hazeltree.com
+    summary: Treasury management SaaS for hedge funds and banks · 9 years
+    dates: Nov 2016 – Dec 2025
     roles:
-      - title: Senior Technical Writer | Team Lead
-        dates: February 2018 – December 2025
-        bullets:
-          - label: Knowledge Base and API Portal
-            text: >-
-              Architected and launched a client-facing Knowledge Base (200+ guides across 18
-              product modules) and an OpenAPI/Swagger portal (70+ endpoints). Created and
-              managed a Confluence portal. Established documentation standards and
-              docs-as-code workflows, increasing content reusability by ~80% and reducing
-              support workload by ~30% (Jira reports).
-          - label: Leadership
-            text: >-
-              Built and led a technical writing team of three: hired the other two writers
-              and owned quarterly documentation release cycles, delivering documentation for
-              60+ product releases. Before AI tools, developed a Python script that automates
-              release-notes data collection. Later, integrated AI-assisted workflows into the
-              documentation process, doubling delivery efficiency (Jira productivity reports).
-          - label: Product and UX
-            text: >-
-              Collaborated with Product, Engineering, QA, and Support teams on feature
-              planning, requirements analysis, UX content, API error messaging, and
-              documentation strategy across 5 platform modules. Produced 50+ training
-              presentations for internal teams and clients, shortening client onboarding by
-              ~15%.
-
-  - company: Hazeltree
-    location: Saint Petersburg, Russia
-    url: https://hazeltree.com
-    roles:
-      - title: Database Support and Implementation Specialist
-        dates: November 2016 – February 2018
-        bullets:
-          - label: Implementation and Support
-            text: >-
-              Managed Tier 2/3 support and implementation for enterprise treasury-management
-              software. Led the end-to-end implementation cycle for 10 clients: configuration,
-              deployment, testing, and production rollout.
-          - label: Servers and Databases
-            text: >-
-              Configured client Windows Server environments (Task Scheduler, Active
-              Directory, SQL Server) and administered SQL Server, authoring stored procedures
-              and data-processing scripts for ETL operations.
+      - title: Senior Technical Writer & Team Lead
+        location: Bournemouth, UK
+        dates: 02.2018 – 12.2025
+        groups:
+          - label: Knowledge bases & AI
+            bullets:
+              - "Architected the client-facing Knowledge Base from scratch: 200+ guides across 18 product modules."
+              - Reduced client support requests by ~30% through self-service documentation (Jira reports).
+              - page_break_before: true
+                text: >-
+                  Doubled delivery efficiency by integrating AI-assisted workflows into the
+                  documentation process (Jira productivity reports).
+              - >-
+                Before AI tools, automated release notes: a Python generator (Azure DevOps SDK,
+                python-docx) builds them from flagged TFS work items.
+              - >-
+                Maintained internal Confluence knowledge bases for Engineering, QA, Support, and
+                Product; built UML process models.
+          - label: API & docs-as-code
+            bullets:
+              - Increased content reuse by ~80% by moving to docs-as-code with structured, single-sourced content.
+              - Launched a public OpenAPI/Swagger developer portal covering 70+ REST endpoints.
+              - >-
+                Delivered documentation for 60+ product releases: release notes, user guides, and
+                API references kept in sync.
+          - label: Leadership & enablement
+            bullets:
+              - >-
+                Rebuilt the documentation team after the 2022 office relocation: hired, onboarded,
+                and mentored two technical writers; set documentation standards, review
+                workflows, and quarterly release cycles.
+              - Created 50+ customer training materials and presentations; helped cut client onboarding time by ~15%.
+              - Worked with Product, Engineering, QA, and UX on requirements, UI text, and API error messages.
+      - title: Database Support & Implementation Specialist
+        location: St. Petersburg
+        dates: 11.2016 – 02.2018
+        groups:
+          - bullets:
+              - >-
+                Provided Tier 2/3 support and led end-to-end implementations of treasury
+                management software for 10 clients, on AWS and on premises: configuration,
+                deployment, testing, and production rollout.
+              - >-
+                Administered SQL Server and Windows Server: stored procedures, ETL scripts,
+                Active Directory, and performance tuning.
 
   - company: ETNA Trader
-    location: Saint Petersburg, Russia
-    url: https://etnasoft.com
+    dates: Jan 2016 – Nov 2016
     roles:
-      - title: Technical Support and Implementation Agent
-        dates: January 2016 – November 2016
-        bullets:
-          - label: Client Support
-            text: >-
-              Provided technical support and system monitoring for an Order Management
-              System (OMS): broker connectivity, order routing, and FIX sessions.
-          - label: Implementation and Technical Writing
-            text: >-
-              Executed cloud and on-premises deployments with XML-based CI/CD automation
-              scripts. Maintained an internal Confluence knowledge base.
+      - title: Technical Support & Implementation
+        location: St. Petersburg
+        groups:
+          - bullets:
+              - >-
+                Supported OMS operations, FIX broker connectivity, and certification for a trading
+                platform; automated deployments with Octopus Deploy.
+              - Built and maintained an internal Confluence knowledge base for Support and Development teams.
 
   - company: Intermedia Inc.
-    location: Saint Petersburg, Russia
-    url: https://intermedia.net
+    dates: Oct 2012 – Dec 2015
     roles:
-      - title: Level 1 Technical Support and Onboarding Engineer
-        dates: October 2012 – December 2015
-        bullets:
-          - label: Technical Support and Writing
-            text: >-
-              Provided Level 1 MS Exchange administration and support (user accounts,
-              permissions, and basic server maintenance). Authored customer-facing knowledge
-              base articles.
-          - label: Onboarding
-            text: >-
-              Managed client migrations, user provisioning, troubleshooting, and end-user
-              training for Outlook, ActiveSync, SharePoint, OWA, and Hosted PBX.
+      - title: Technical Support & Onboarding Engineer (L1)
+        location: St. Petersburg
+        groups:
+          - bullets:
+              - >-
+                Delivered L1 support, Exchange administration, onboarding, and migrations for
+                hosted email and collaboration platforms.
+              - Authored and maintained knowledge base articles and support documentation.
 
-projects:
-  intro: >-
-    Public examples of this work are available in the
-    [portfolio](https://thenameisdmitry.github.io/KBDZ/):
+education:
+  - degree: Specialist Degree, Information Systems Engineering
+    school: St. Petersburg State University of Engineering and Economics
+    dates: 2008 – 2013
+  - degree: Exchange year, Computer Science and Mathematics
+    school: HTW Dresden, Germany
+    dates: 2010 – 2011
+
+portfolio:
+  title: Portfolio
+  url: https://thenameisdmitry.github.io/KBDZ/
   items:
     - label: Permission-Aware Knowledge Base
       text: architecture decisions behind the current knowledge base, with an access simulator.
     - label: RAG Evaluation in CI
       text: an eval suite that blocks documentation changes that remove a required fact.
+    - label: Rebuilding the Documentation Team
+      text: hiring, distribution of work, and onboarding after the office relocation.
     - label: Portfolio over MCP
       text: every page as Markdown, and a read-only MCP server that searches the pages.
-
-education:
-  - degree: Specialist Degree in Information Systems Engineering (Economics and Management)
-    school: Saint Petersburg State University of Engineering and Economics
-    dates: 2008 – 2013
-  - degree: Exchange Program in Computer Science and Mathematics (Informatik/Mathematik)
-    school: HTW Dresden (Hochschule für Technik und Wirtschaft), Germany
-    dates: 2010 – 2011

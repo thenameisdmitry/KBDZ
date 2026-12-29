@@ -7,9 +7,6 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
  * where to start, the knowledge and AI work, the documentation itself, and how
  * I work. The AI section comes first after the introduction because it is the
  * newest and strongest material.
- *
- * The Emlid test assignment is deliberately absent: it is an unlisted page,
- * reachable only by direct link.
  */
 
 /** A non-clickable section heading in the sidebar. */
